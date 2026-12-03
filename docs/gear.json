@@ -5,19 +5,19 @@
     "label": "MacBook Pro",
     "x": 0.101,
     "y": 0.536,
-    "url": "https://support.apple.com/en-gb/126319",
+    "url": "https://support.apple.com/en-gb/121554",
     "specs": [
       "16-inch",
-      "M5 Max",
-      "64 GB unified memory",
-      "18-core CPU",
+      "M4 Max",
+      "128 GB unified memory",
+      "16-core CPU",
       "40-core GPU",
       "2 TB SSD",
       "16.2-inch Liquid Retina XDR, 3456 × 2234",
       "ProMotion up to 120Hz",
       "3 Thunderbolt 5 ports, HDMI, SDXC, MagSafe 3"
     ],
-    "evidence": "Current host confirms M5 Max, 18-core CPU, 40-core GPU, 64 GB memory and 2 TB SSD; Apple confirms the display and ports for the 2026 16-inch model",
+    "evidence": "Live host identification on 3 December 2026 (Mac16,5) confirms M4 Max, 16-core CPU, 40-core GPU, 128 GB memory, 2 TB SSD, the 3456 × 2234 built-in display, three 120 Gb/s Thunderbolt buses, the SD card reader and HDMI. It replaced the M5 Max Ethan is giving up. Apple's 2024 16-inch technical specifications confirm the display, ProMotion, MagSafe 3 and ports",
     "description": "Where I run my agents.",
     "images": [
       {
@@ -40,7 +40,7 @@
       "quantity": 1,
       "retailer": null,
       "url": null,
-      "note": "Exact M5 Max 18-core CPU / 40-core GPU, 64 GB, 2 TB configuration. A matching UK buying link is still being checked."
+      "note": "Exact M4 Max 16-core CPU / 40-core GPU, 128 GB, 2 TB configuration. A matching UK buying link is still being checked."
     }
   },
   {

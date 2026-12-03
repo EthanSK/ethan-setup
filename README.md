@@ -54,7 +54,7 @@ The sausage legs are intentional; their hotspot has a Tesco Finest product link 
 | --- | --- |
 | [Corsair Scimitar Elite Wireless SE](https://www.corsair.com/uk/en/p/gaming-mouse/ch-9314415-ww/scimitar-elite-wireless-se-mmo-gaming-mouse-black-yellow-ch-9314415-ww) | Right-handed · 12 thumb buttons · Black / yellow |
 | [Razer Naga Left-Handed Edition](https://www.razer.com/gb-en/gaming-mice/razer-naga-left-handed-edition) | Left-handed · 12 mirrored controls · Black |
-| [MacBook Pro](https://support.apple.com/en-gb/126319) | 16-inch · M5 Max · 18-core CPU / 40-core GPU · 64 GB unified memory · 2 TB SSD |
+| [MacBook Pro](https://support.apple.com/en-gb/121554) | 16-inch · M4 Max · 16-core CPU / 40-core GPU · 128 GB unified memory · 2 TB SSD |
 | [Yamaha HS8](https://usa.yamaha.com/products/proaudio/speakers/hs_series/) | White pair · 8-inch studio monitors |
 | [Focusrite Scarlett 18i8](https://us.focusrite.com/products/scarlett-18i8-3rd-gen) | 3rd generation · 18 inputs / 8 outputs |
 | [Pioneer DDJ-FLX4](https://www.pioneerdj.com/en/product/dj-controllers/ddj-flx4/) | Black · 2-channel DJ controller |

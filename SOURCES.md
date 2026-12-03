@@ -18,7 +18,7 @@ Public product links and exact selected configurations are in `docs/gear.json`. 
 
 | Item | Evidence |
 | --- | --- |
-| MacBook Pro 16-inch M5 Max, 64 GB, 2 TB | Live host identification on 8 September 2026 confirms the 18-core CPU, 40-core GPU, memory and internal SSD; [Apple's exact-model specifications](https://support.apple.com/en-gb/126319) confirm the display, ProMotion and ports |
+| MacBook Pro 16-inch M4 Max, 128 GB, 2 TB | Live host identification on 3 December 2026 (Mac16,5) confirms the 16-core CPU, 40-core GPU, memory, internal SSD, 3456 × 2234 built-in display, three 120 Gb/s Thunderbolt buses, SD card reader and HDMI. It replaced the M5 Max (identified on 8 September 2026) that Ethan is giving up. [Apple's 2024 16-inch specifications](https://support.apple.com/en-gb/121554) confirm the display, ProMotion, MagSafe 3 and ports |
 | White Yamaha HS8 pair | Gear4music purchase, September 2024; Yamaha specifications |
 | Scarlett 18i8 third generation | Live USB identification on 8 September 2026; the connected unit's serial prefix matches third generation in [Focusrite's identification guide](https://support.focusrite.com/hc/en-gb/articles/208295789-Which-generation-of-Scarlett-do-I-have). The complete serial remains private; the earlier purchase record is from May 2023 |
 | Pioneer DDJ-FLX4 | Argos collected receipt, June 2025; Pioneer product dimensions |
