@@ -227,8 +227,8 @@
     "id": "modmic",
     "name": "Antlion ModMic Wireless",
     "label": "Microphone setup",
-    "x": 0.677,
-    "y": 0.526,
+    "x": 0.687,
+    "y": 0.455,
     "url": "https://antlionaudio.com/products/modmic-wireless",
     "specs": [
       "Omnidirectional mode",
@@ -246,12 +246,12 @@
       }
     ],
     "microphoneSetup": {
-      "imageAlt": "Illustration of Ethan with an EPOS headset around his neck and a ModMic taped to the end of its boom across his upper chest",
+      "imageAlt": "Illustration of Ethan with an EPOS headset around his neck, its boom angled up with a ModMic taped to the end, and a thinner ModMic arm reaching beside his mouth",
       "imageCaption": "Edited setup illustration, based on my photo. The ModMic is taped to the end of the EPOS boom.",
       "sections": [
         {
           "title": "Why omnidirectional?",
-          "text": "Omnidirectional picks up sound from all directions. I use it with the headset around my neck, where the boom is below my mouth. The full-circle switch symbol selects this mode; Antlion calls it Studio Mode. It also picks up more of the room than the directional mode, so try it in your own space."
+          "text": "Omnidirectional picks up sound from all directions. I use it with the headset around my neck and the ModMic beside my mouth. The full-circle switch symbol selects this mode; Antlion calls it Studio Mode. It also picks up more of the room than the directional mode, so try it in your own space."
         },
         {
           "title": "The boom holds the ModMic",
@@ -267,8 +267,8 @@
         }
       ],
       "steps": [
-        "Fit the headset comfortably around your neck and position its boom across your upper chest.",
-        "Secure the ModMic to the end of that boom with tape, leaving its opening, controls and charging connection clear.",
+        "Wear the headset around your neck and angle its boom up.",
+        "Tape the ModMic to the end of that boom, leaving its opening, controls and charging connection clear. Position its thinner arm beside your mouth.",
         "Select the full-circle omnidirectional mode on the ModMic. Connect its USB receiver and choose it as your microphone.",
         "Choose your playback device separately, then make a short recording to check speech, room noise and movement. Adjust the position to suit you."
       ],

@@ -47,7 +47,7 @@ def room_image():
   <use href="#details" mask="url(#portrait)"/>
   <image x="750" y="480" width="180" height="110" href="data:image/webp;base64,{massage}" clip-path="url(#massage-guns)"/>
   <image x="420" y="660" width="300" height="45" href="data:image/png;base64,{wand}"/>
-  <image x="1000" y="435" width="195" height="125" href="data:image/png;base64,{modmic}"/>
+  <image x="1025" y="390" width="180" height="135" href="data:image/png;base64,{modmic}"/>
 </svg>
 '''  # Ethan selected the c220035 reference: preserve its exact portrait, body, sausage legs and room outside the requested Dell screen and local massage-gun inserts; do not reintroduce the later camera patch or full-frame regeneration (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
 

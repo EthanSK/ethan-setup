@@ -10,6 +10,7 @@ import { createHeroMouse } from "./hero-mice.mjs";
 import { createProductGallery } from "./product-gallery.mjs";
 import { createFrameView } from "./frame-view.mjs";
 import { projectLink } from "./project-links.mjs";
+import { setupSoftwareRail } from "./software-rail.mjs";
 
 const stage = requiredElement("#room-stage");
 const canvas = requiredElement<HTMLCanvasElement>("#room-canvas");
@@ -43,6 +44,7 @@ menuBarDockIcon.src = new URL(menuBarDock.icon, "https://ethansk.github.io/respo
 menuBarDockIcon.width = 28; menuBarDockIcon.height = 28; menuBarDockIcon.alt = "";
 const menuBarDockName = document.createElement("span"); menuBarDockName.textContent = menuBarDock.name;
 menuBarDockLink.append(menuBarDockIcon, menuBarDockName); menuBarDockLink.hidden = false; // Keep the prominent link tied to the same canonical app metadata as Everything I use.
+setupSoftwareRail(requiredElement(".software-rail"));
 for (const link of document.querySelectorAll<HTMLAnchorElement>(".project-rail a[aria-label]")) {
   const icon = link.querySelector("img");
   if (!icon) continue;

@@ -81,6 +81,8 @@ The Mac mini identifies itself as an M4 with 16 GB memory. The Dell S3422DW iden
 
 Special Picks includes [Agentic Air Frying](https://ethansk.github.io/agentic-air-frying/), [Agentic Mouse](https://ethansk.github.io/agentic-mouse/), [Agent Flow](https://ethansk.github.io/AgentFlow/), [Better Git VS Code](https://marketplace.visualstudio.com/items?itemName=EthanSK.better-git-vscode) and [Response Preferences](https://ethansk.github.io/response-preferences/).
 
+The Software sidebar has name tooltips for its icon shortcuts. On phones it stays vertical and collapsed: tap an icon to reveal its name, then tap the same item again to open it. Tapping another item changes the revealed name.
+
 The Software sidebar links only public projects, using each project's website when available. [Hello Chat](https://ethansk.github.io/hello-chat/) is in the sidebar because I use it to open Codex Voice. **Apps I made** also includes [The Fleet](https://github.com/EthanSK/the-fleet) and Stats Widget. **Apps from others** includes [Bambu Studio](https://github.com/bambulab/BambuStudio) for the A1 mini. The app sections use the public [response-preferences desktop inventory](https://ethansk.github.io/response-preferences/desktop/apps.json) and add apps listed only on the setup site.
 
 The OBS dialog also links [Restream Channel Switcher](https://github.com/EthanSK/restream-channel-switcher), which can switch configured groups of Restream destinations from a scene hook.
