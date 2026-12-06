@@ -213,6 +213,21 @@
 .room-detail .detail-heading h1 { font-size: clamp(25px, 2.6vw, 36px); margin: 8px 0; }
 .room-detail .detail-heading > p:last-child { font-size: 12px; line-height: 1.6; margin: 0 0 20px; }
 .detail-heading .room-kicker { margin: 0; }
+.microphone-setup { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.microphone-setup figure { width: 100%; max-width: 280px; margin: 0 auto; }
+.microphone-setup img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.microphone-setup figcaption { margin-top: 10px; color: #b5bdce; font-size: 12px; line-height: 1.5; }
+.microphone-setup h2 { margin: 24px 0 8px; font-size: 19px; letter-spacing: -.02em; }
+.microphone-setup h2:first-child { margin-top: 0; }
+.microphone-setup p, .microphone-setup li { color: #d6dce7; font-size: 14px; line-height: 1.65; }
+.microphone-setup p { margin: 0; }
+.microphone-setup ol { padding-left: 22px; }
+.microphone-setup li + li { margin-top: 10px; }
+.microphone-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 18px 0; }
+@media (max-width: 700px) {
+ .microphone-setup { grid-template-columns: 1fr; gap: 22px; }
+ .microphone-setup figure { max-width: 280px; }
+}
 #hardware-detail { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(180px, .65fr); gap: 30px; align-items: center; }
 .product-stage { position: relative; height: min(54vh, 430px); min-height: 250px; padding-bottom: 48px; background: radial-gradient(ellipse at 50% 65%, #2f3740, #121923 72%); border-radius: 16px; overflow: hidden; }
 #product-canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline-offset: -6px; }

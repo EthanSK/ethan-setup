@@ -422,8 +422,8 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   description.textContent = copy[2];
   description.hidden = !copy[2];
   const mouse = topic === "razer" || topic === "corsair";
-  const panel = mouse ? "mouse" : ["code", "voice", "sausages", "wand"].includes(topic) ? topic : (topic === "codex" || topic === "obs") ? "screen" : "hardware"; // Hardware opens its product; separate nearby Codex and OBS hotspots own the software views, never combined monitor/software labels (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
-  for (const name of ["mouse", "code", "voice", "hardware", "screen", "sausages", "wand"]) requiredElement(`#${name}-detail`).hidden = name !== panel;
+  const panel = mouse ? "mouse" : topic === "modmic" ? "microphone" : ["code", "voice", "sausages", "wand"].includes(topic) ? topic : (topic === "codex" || topic === "obs") ? "screen" : "hardware"; // Hardware opens its product; separate nearby Codex and OBS hotspots own the software views, never combined monitor/software labels (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
+  for (const name of ["mouse", "code", "voice", "hardware", "screen", "sausages", "wand", "microphone"]) requiredElement(`#${name}-detail`).hidden = name !== panel;
   const toolLinks = requiredElement("#detail-tools");
   toolLinks.replaceChildren();
   if (topic === "macbook") {
@@ -460,7 +460,7 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   const productLink = requiredElement<HTMLAnchorElement>("#product-link");
   if (topic === "scarlett") requiredElement(".product-info").prepend(description); // Keep Ethan's Scarlett explanation beside its image without duplicating it in the heading.
   else requiredElement(".detail-heading").insertBefore(description, toolLinks);
-  productLink.hidden = !item;
+  productLink.hidden = !item || panel === "microphone";
   if (item) productLink.href = item.url;
   if (mouse) {
     if (simulator) { simulator.chooseHand(topic); updateMouse(); }
@@ -469,12 +469,14 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   }
   if (topic === "code") updateReview();
   if (topic === "voice") updateVoice();
+  if (topic === "modmic" && item) showMicrophoneSetup(item);
   if (panel === "hardware") showHardware(topic);
   if (panel === "screen") showScreen(topic);
-  if (item) disposeGallery = createProductGallery(requiredElement(mouse ? ".mouse-media" : ".product-media"), requiredElement(mouse ? ".beta-mice" : ".product-stage"), item);
+  if (item && panel !== "microphone") disposeGallery = createProductGallery(requiredElement(mouse ? ".mouse-media" : ".product-media"), requiredElement(mouse ? ".beta-mice" : ".product-stage"), item);
   if (!detail.open) detail.showModal();
   requiredElement(".detail-body", detail).scrollTop = 0;
   updateDialogNavigation();
+  updateMicrophoneLink(topic);
   (trigger?.classList.contains("detail-nav") ? trigger : requiredElement(".detail-close")).focus({ preventScroll: true }); // Keep repeated arrow clicks and keyboard activation on the same control while content changes.
 }
 document.querySelectorAll<HTMLElement>("[data-topic]").forEach(button => button.addEventListener("click", () => openTopic(button.dataset.topic, button)));
@@ -482,6 +484,7 @@ document.querySelectorAll<HTMLElement>("[data-voice]").forEach(button => button.
 for (const button of dialogNavigation) button.addEventListener("click", () => openTopic(button.dataset.destination, button));
 requiredElement(".detail-close").addEventListener("click", () => detail.close());
 detail.addEventListener("close", () => {
+  updateMicrophoneLink();
   disposeGallery?.(); disposeGallery = null;
   productLoad?.abort();
   productViewer?.dispose(); productViewer = null; productRequest++;
@@ -492,6 +495,51 @@ detail.addEventListener("close", () => {
   stopDetailInteraction();
   returnFocus?.focus({ preventScroll: true });
 });
+
+/** Ethan's "microphone dialogue" explains his mounting arrangement, using the hardware inventory as its one editable source. — GPT-6.1 Sol */
+function showMicrophoneSetup(item: GearItem) {
+  const setup = item.microphoneSetup;
+  if (!setup) throw new Error("Microphone setup details are missing");
+  const panel = requiredElement("#microphone-detail");
+  const figure = document.createElement("figure");
+  const image = document.createElement("img");
+  image.src = new URL(`${item.images[0].src}?v=__SITE_VERSION__`, import.meta.url).href;
+  image.alt = setup.imageAlt; image.width = 282; image.height = 355;
+  const caption = document.createElement("figcaption"); caption.textContent = setup.imageCaption;
+  figure.append(image, caption);
+  const explanation = document.createElement("div");
+  for (const section of setup.sections) {
+    const heading = document.createElement("h2"); heading.textContent = section.title;
+    const text = document.createElement("p"); text.textContent = section.text;
+    explanation.append(heading, text);
+  }
+  const stepsHeading = document.createElement("h2"); stepsHeading.textContent = "Set it up";
+  const steps = document.createElement("ol");
+  for (const text of setup.steps) { const step = document.createElement("li"); step.textContent = text; steps.append(step); }
+  const links = document.createElement("nav"); links.className = "microphone-links"; links.ariaLabel = "Microphone setup links";
+  for (const source of [{ label: "ModMic Wireless", url: item.url }, ...setup.links]) {
+    const link = document.createElement("a"); link.className = "detail-link"; link.textContent = `${source.label} ↗`;
+    link.href = source.url; link.target = "_blank"; link.rel = "noopener noreferrer"; links.append(link);
+  }
+  const direct = document.createElement("a"); direct.href = "#microphone"; direct.className = "detail-link"; direct.textContent = "Direct link to this setup";
+  explanation.append(stepsHeading, steps, links, direct);
+  panel.replaceChildren(figure, explanation);
+}
+
+/** Keep H Chat's public destination stable; closing or switching away must not reopen the microphone on reload. — GPT-6.1 Sol */
+function updateMicrophoneLink(topic?: string) {
+  if (topic !== "modmic" && location.hash !== "#microphone") return;
+  const url = new URL(location.href);
+  url.hash = topic === "modmic" ? "microphone" : "";
+  history.replaceState(history.state, "", url);
+}
+
+/** A fresh external link and later same-page links open the same real dialogue. — GPT-6.1 Sol */
+function openLinkedMicrophone() {
+  if (location.hash === "#microphone") openTopic("modmic");
+  else if (detail.open && detail.dataset.topic === "modmic") detail.close();
+}
+window.addEventListener("hashchange", openLinkedMicrophone);
 
 /** Cancel a held demo control when leaving its topic without clearing the review's staged files. */
 function stopDetailInteraction() {
@@ -951,3 +999,5 @@ for (const project of projects) {
   const card = createDirectoryCard(project.name, project.description || "", project.url, icon);
   requiredElement(".directory-projects").append(card);
 }
+
+openLinkedMicrophone(); // Open only after all room controls and demo state have finished initializing.

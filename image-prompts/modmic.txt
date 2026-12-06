@@ -1,0 +1,7 @@
+Precise object edit, generated 6 December 2026 with the built-in image tool.
+
+Target: the approved room composition. Private reference: Ethan's newest iPhone image, inspected at full resolution after AirDrop; the original reference is not distributed.
+
+Add the black EPOS IMPACT 500 around the neck, with the ModMic Wireless taped at the END of the EPOS boom across the upper chest. Preserve the original face, expression, hair, body, shirt, shorts, sausage legs, room, screens and all other equipment. No story text, stickers, handheld microphone or new labels.
+
+Only a local, tightly masked headset layer is retained as docs/assets/room-modmic.png at x=1000, y=435, width=195, height=125. The full generated image is not the room source. Run scripts/build-room-image.py to compose the room and derive the close-up and social image. SOURCES.md records the public provenance and limitations.

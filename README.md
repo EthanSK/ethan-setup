@@ -50,6 +50,8 @@ The sausage legs are intentional; their hotspot has a Tesco Finest product link 
 
 ## On my desk
 
+[Microphone setup](https://ethansk.github.io/ethan-setup/#microphone) opens my current ModMic Wireless arrangement directly. I wear the EPOS IMPACT 500 around my neck, with the ModMic taped to the **end** of its boom and set to omnidirectional mode. The dialog explains the mounting, suitable alternative boom headsets and separate microphone/playback choices. Its edited close-up and the room use the same local headset layer; the reference photo stays private.
+
 | Hardware | My model |
 | --- | --- |
 | [Corsair Scimitar Elite Wireless SE](https://www.corsair.com/uk/en/p/gaming-mouse/ch-9314415-ww/scimitar-elite-wireless-se-mmo-gaming-mouse-black-yellow-ch-9314415-ww) | Right-handed · 12 thumb buttons · Black / yellow |
@@ -60,6 +62,7 @@ The sausage legs are intentional; their hotspot has a Tesco Finest product link 
 | [Pioneer DDJ-FLX4](https://www.pioneerdj.com/en/product/dj-controllers/ddj-flx4/) | Black · 2-channel DJ controller |
 | [Mac mini](https://support.apple.com/en-gb/121555) | M4 · 16 GB memory · Silver |
 | [Akai MPK mini Plus](https://www.akaipro.com/discover/mpk) | 37 keys · 8 MPC pads |
+| [Antlion ModMic Wireless](https://antlionaudio.com/products/modmic-wireless) | Omnidirectional · Taped to the end of an EPOS IMPACT 500 boom |
 | [Shure SM7B](https://www.shure.com/en-GB/products/microphones/sm7b) | Dynamic microphone · Dictation and recording |
 | [Dell S3422DW](https://www.dell.com/support/home/en-uk/product-support/product/dell-s3422dw-monitor/overview) | 34-inch · 3440 × 1440 · Curved ultrawide |
 | [Canon EOS M50 Mark II](https://www.canon.co.uk/cameras/eos-m50-mark-ii/specifications/) | Black · 24.1MP APS-C · EF-M mount |
@@ -108,6 +111,7 @@ Open [localhost:8842](http://127.0.0.1:8842/). Keep the server running while usi
 - **Dialog software links:** `topicTools` in `src/beta.mts` maps desk items to tools used with them. The MacBook opens the software directory and the Dell opens the adjacent Codex example. Keep the manufacturer’s **View product** link separate.
 - **Room and interactions:** `docs/index.html`, `docs/beta.css` and `src/beta.mts`.
 - **Room picture:** `docs/assets/room.svg` preserves my selected earlier reference (`c220035`), including its face, shirt, shorts, chair and sausage legs. The existing Tahoe wallpaper stays on the MacBook; only the Dell screen uses `room-dell-legs.webp`, showing AIMVS on the left and VS Code on the right. A separate small `room-massage-guns.webp` patch adds the two massage guns behind my arm; it is clipped clear of my face, arm and screens. This reference predates the Canon patch; the shorter legs and later full-room rebuild are also not applied. The current Magic Wand is a transparent cutout from my own prototype photo, inserted separately as `magic-wand.png`; its room hotspot opens the prototype view and existing project website. Run `python3 scripts/build-room-image.py` after an insert changes, then rebuild; add only the new object layer and require zero changed pixels outside its declared patch. Never regenerate the rest of the room for an added object.
+- **ModMic layer:** `docs/assets/room-modmic.png` adds only the headset and taped microphone around my neck. `scripts/build-room-image.py` derives the room, `docs/assets/products/modmic-setup.webp` close-up and social JPEG together. Rebuilding the image requires Pillow and macOS `sips` or ImageMagick. The explanatory content belongs to the ModMic entry in `docs/gear.json`; `#microphone` opens that same dialog on a fresh load.
 - **Share preview:** `docs/assets/sausage-legs-social.jpg` is a proportional JPEG export of that same restored composite at 1586 × 992.
 - **Site icon:** `docs/assets/ethan-head.png` is the transparent head cutout used for the favicon and home-screen icons. Run `python3 scripts/build-icons.py` with Pillow installed to regenerate the smaller PNG exports; the normal site build uses the committed images.
 - **Product geometry:** `src/product-models.mts`; geometry and movement references are in [PRODUCT-MODELS.md](PRODUCT-MODELS.md). The MacBook uses the actual Tahoe rocks-and-water wallpaper in `docs/assets/macbook-wallpaper.webp`, cropped proportionally.

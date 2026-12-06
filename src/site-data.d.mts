@@ -15,6 +15,13 @@ export interface GearItem {
   description: string;
   specs: string[];
   images: ProductPhoto[];
+  microphoneSetup?: {
+    imageAlt: string;
+    imageCaption: string;
+    sections: { title: string; text: string }[];
+    steps: string[];
+    links: { label: string; url: string }[];
+  };
   purchase: {
     quantity: number;
     retailer: string | null;

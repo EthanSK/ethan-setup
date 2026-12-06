@@ -224,6 +224,73 @@
     }
   },
   {
+    "id": "modmic",
+    "name": "Antlion ModMic Wireless",
+    "label": "Microphone setup",
+    "x": 0.677,
+    "y": 0.526,
+    "url": "https://antlionaudio.com/products/modmic-wireless",
+    "specs": [
+      "Omnidirectional mode",
+      "Taped to the end of an EPOS IMPACT 500 boom",
+      "Headset worn around the neck",
+      "Separate USB receiver for microphone input"
+    ],
+    "evidence": "Ethan's setup instructions and newest iPhone reference photo, inspected at full resolution on 6 December 2026. Antlion's official Wireless product page and mode-symbol guide confirm the two pickup modes; the full-circle symbol selects omnidirectional Studio Mode. EPOS identifies the supporting headset as IMPACT 500. The tape arrangement is Ethan's own adaptation, not a manufacturer mounting instruction.",
+    "description": "My ModMic Wireless is taped to the end of my EPOS IMPACT 500 boom. I wear the headset around my neck and use the ModMic in omnidirectional mode.",
+    "images": [
+      {
+        "src": "assets/products/modmic-setup.webp",
+        "angle": "Illustrated setup",
+        "source": "https://ethansk.github.io/ethan-setup/#microphone"
+      }
+    ],
+    "microphoneSetup": {
+      "imageAlt": "Illustration of Ethan with an EPOS headset around his neck and a ModMic taped to the end of its boom across his upper chest",
+      "imageCaption": "Edited setup illustration, based on my photo. The ModMic is taped to the end of the EPOS boom.",
+      "sections": [
+        {
+          "title": "Why omnidirectional?",
+          "text": "Omnidirectional picks up sound from all directions. I use it with the headset around my neck, where the boom is below my mouth. The full-circle switch symbol selects this mode; Antlion calls it Studio Mode. It also picks up more of the room than the directional mode, so try it in your own space."
+        },
+        {
+          "title": "The boom holds the ModMic",
+          "text": "The EPOS boom provides the support; the ModMic is the microphone I select for speech. My tape joins it at the end of the boom, as shown. Keep the microphone opening and mode switch clear, and check that the attachment stays secure when you move."
+        },
+        {
+          "title": "Another headset can work",
+          "text": "The EPOS itself is not required. Another suitable headset with a boom could provide the support if its shape, reach and strength suit the attachment. This arrangement is shown on my EPOS IMPACT 500; other headsets have not been tested here."
+        },
+        {
+          "title": "Choose input and output separately",
+          "text": "Connect the ModMic’s Antlion USB receiver and select ModMic Wireless as the microphone in macOS and your speech app. Choose the EPOS headphones or speakers separately for playback. When changing the output, keep the microphone you selected; it does not have to be the ModMic."
+        }
+      ],
+      "steps": [
+        "Fit the headset comfortably around your neck and position its boom across your upper chest.",
+        "Secure the ModMic to the end of that boom with tape, leaving its opening, controls and charging connection clear.",
+        "Select the full-circle omnidirectional mode on the ModMic. Connect its USB receiver and choose it as your microphone.",
+        "Choose your playback device separately, then make a short recording to check speech, room noise and movement. Adjust the position to suit you."
+      ],
+      "links": [
+        {
+          "label": "ModMic modes",
+          "url": "https://antlionaudio.com/blogs/faqs/what-do-the-symbols-near-the-mic-mean"
+        },
+        {
+          "label": "EPOS IMPACT 500",
+          "url": "https://www.eposaudio.com/en/epos-products/impact-500/"
+        }
+      ]
+    },
+    "purchase": {
+      "quantity": 1,
+      "retailer": null,
+      "url": null,
+      "note": "Antlion ModMic Wireless with its matching USB receiver. The supporting EPOS IMPACT 500 headset and tape are separate; another suitable boom headset may work. No claim that every headset is compatible."
+    }
+  },
+  {
     "id": "shure",
     "name": "Shure SM7B",
     "label": "Shure SM7B",

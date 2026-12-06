@@ -1,19 +1,23 @@
 #!/usr/bin/env python3
-"""Preserve the selected room, with the Dell screen, massage guns and a cut-out Magic Wand."""
+"""Rebuild the original room with its local equipment layers, including the taped ModMic. — GPT-6.1 Sol"""
 import base64
 from pathlib import Path
+import shutil
+import subprocess
+import tempfile
 
 ASSETS = Path(__file__).resolve().parents[1] / 'docs' / 'assets'
 
 
 def room_image():
-    """Preserve the selected portrait and screens while inserting the Dell view, massage guns and Magic Wand."""
+    """Compose the selected portrait and existing inserts, then add the separate taped-headset layer. — GPT-6.1 Sol"""
     original = base64.b64encode((ASSETS / 'room.webp').read_bytes()).decode('ascii')
     screens = base64.b64encode((ASSETS / 'room-screens.webp').read_bytes()).decode('ascii')
     details = base64.b64encode((ASSETS / 'room-details.webp').read_bytes()).decode('ascii')
     dell = base64.b64encode((ASSETS / 'room-dell-legs.webp').read_bytes()).decode('ascii')
     massage = base64.b64encode((ASSETS / 'room-massage-guns.webp').read_bytes()).decode('ascii')
     wand = base64.b64encode((ASSETS / 'magic-wand.png').read_bytes()).decode('ascii')
+    modmic = base64.b64encode((ASSETS / 'room-modmic.png').read_bytes()).decode('ascii')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1586" height="992" viewBox="0 0 1586 992">
   <title>Ethan's setup with his work screen and OBS layout</title>
   <defs>
@@ -43,10 +47,26 @@ def room_image():
   <use href="#details" mask="url(#portrait)"/>
   <image x="750" y="480" width="180" height="110" href="data:image/webp;base64,{massage}" clip-path="url(#massage-guns)"/>
   <image x="420" y="660" width="300" height="45" href="data:image/png;base64,{wand}"/>
+  <image x="1000" y="435" width="195" height="125" href="data:image/png;base64,{modmic}"/>
 </svg>
 '''  # Ethan selected the c220035 reference: preserve its exact portrait, body, sausage legs and room outside the requested Dell screen and local massage-gun inserts; do not reintroduce the later camera patch or full-frame regeneration (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
 
 
 if __name__ == '__main__':
-    (ASSETS / 'room.svg').write_text(room_image())
-    print('Preserved the selected room, face and screens; added the Dell insert, small massage-gun patch and isolated Magic Wand on the desk.')
+    source = room_image()
+    room = ASSETS / 'room.svg'
+    room.write_text(source)
+    # Both views derive from the same complete composition; the photo reference is never a public asset.
+    with tempfile.TemporaryDirectory() as temporary:
+        raster = Path(temporary) / 'room.png'
+        if shutil.which('sips'):
+            subprocess.run(['sips', '-s', 'format', 'png', str(room), '--out', str(raster)], check=True, capture_output=True)
+        elif shutil.which('magick'):
+            subprocess.run(['magick', str(room), str(raster)], check=True)
+        else:
+            raise SystemExit('Install ImageMagick to export the room social image, or run this script on macOS with sips.')
+        from PIL import Image
+        rendered = Image.open(raster).convert('RGB')
+        rendered.crop((963, 285, 1245, 640)).save(ASSETS / 'products' / 'modmic-setup.webp', quality=92)
+        rendered.save(ASSETS / 'sausage-legs-social.jpg', quality=93)
+    print('Rebuilt the preserved room, microphone close-up and social image from the same local layers.')

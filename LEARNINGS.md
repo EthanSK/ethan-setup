@@ -130,3 +130,9 @@ Use a transparent object cutout as a separate SVG image in `scripts/build-room-i
 ## Project websites across every link surface
 
 A correct detail link does not prove the sidebar or directories are correct. Response Preferences had a repository sidebar link from the initial launch while its Codex detail link already used Pages. Keep the verified primary destinations in `docs/project-websites.json`, compose them into both static HTML at build time and dynamically created links at runtime, and inspect sidebar, Apps, Skills, Projects, related tools and the OBS example. Do not edit synced app metadata to fix a setup-only destination; the daily sync would overwrite it. Preserve explicit source-file and section links, and do not replace a fork with its upstream homepage merely because GitHub metadata lists that upstream site.
+
+## Microphone dialogue links and local image layers — 6 December 2026
+
+- `#microphone` opens the ModMic setup only after the room controls and demo state initialize. Closing or switching away clears that fragment while preserving unrelated query/fragment state; `tests/microphone-link.test.mjs` exercises the compiled handlers.
+- The ModMic setup copy is owned by its `docs/gear.json` entry. Its hotspot, directory entry and dedicated dialogue use the same record; it intentionally opens a mounting guide rather than the standard product turntable.
+- `scripts/build-room-image.py` derives the room, small WebP microphone close-up and social JPEG from the retained room layers plus `room-modmic.png`. The ModMic addition was checked losslessly: zero changed pixels outside x=1000..1194, y=435..559. Do not use the full generated room to replace the approved portrait or other equipment.
