@@ -32,7 +32,9 @@ function renderDirectoryCards() {
   const directoryCards = browserCode.slice(browserCode.indexOf('const setupOnlyApps ='), browserCode.indexOf('window.addEventListener("message"'));
   runInNewContext(cardContent + directoryCards, {
     apps, projectWebsites, projectLink, requiredElement, document, URL,
-    railIcon: () => 'https://ethansk.github.io/hello-chat/app-icon.png',
+    railIcon: name => name === 'Control Hand'
+      ? 'https://ethansk.github.io/control-hand/app-icon.svg'
+      : 'https://ethansk.github.io/hello-chat/app-icon.png',
     relatedTools: { replies: { icon: 'https://ethansk.github.io/response-preferences/mark.svg' } },
   });
   return grids;
@@ -44,7 +46,10 @@ test('the curated app grids keep the selected apps and use a local Activity Moni
   const grids = renderDirectoryCards();
   const appsMade = grids['#apps-i-made'].links.map(name);
   const otherApps = new Map(grids['#apps-from-others'].links.map(link => [name(link), link]));
-  for (const name of ['Hello Chat', 'The Fleet']) assert.ok(appsMade.includes(name), name);
+  for (const name of ['Hello Chat', 'The Fleet', 'Control Hand']) assert.ok(appsMade.includes(name), name);
+  const controlHand = grids['#apps-i-made'].links.find(link => name(link) === 'Control Hand');
+  assert.equal(controlHand.href, 'https://ethansk.github.io/control-hand/');
+  assert.equal(controlHand.children[0].children[1].src, 'https://ethansk.github.io/control-hand/app-icon.svg');
   for (const name of ['Amphetamine', 'Adobe Photoshop 2026', 'Ableton Live 12 Suite', 'Stay', 'iCUE', 'Focusrite Control', 'Razer', 'Unity Hub', 'Bambu Studio']) {
     assert.ok(otherApps.has(name), name);
   }

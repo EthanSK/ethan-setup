@@ -85,7 +85,7 @@ The 9 September 2026 ordering pass used local macOS app-usage records available 
 
 Hardware and project order are qualitative, based on the desk workflow and the way the tools are used. Everyday controls and development and recording tools lead, with older projects below. The public directory shows the curated order. All raw activity records, session text and local paths remain private.
 
-The setup-only app entries use branding from the [Hello Chat site](https://ethansk.github.io/hello-chat/), [The Fleet repository](https://github.com/EthanSK/the-fleet), and [Bambu Studio repository](https://github.com/bambulab/BambuStudio). The first two belong under Apps I made. Bambu Studio belongs under Apps from others. When the desktop inventory supplies the same app ID with a link, its metadata takes precedence.
+The setup-only app entries use branding from the [Hello Chat site](https://ethansk.github.io/hello-chat/), [The Fleet repository](https://github.com/EthanSK/the-fleet), [Control Hand site](https://ethansk.github.io/control-hand/), and [Bambu Studio repository](https://github.com/bambulab/BambuStudio). Hello Chat, The Fleet and Control Hand belong under Apps I made. Bambu Studio belongs under Apps from others. When the desktop inventory supplies the same app ID with a link, its metadata takes precedence.
 
 The app directory follows Ethan’s shortlist in the site source. Activity Monitor uses a local PNG of the macOS app icon, which belongs to Apple. The desktop inventory remains the source for the other synced app metadata.
 
