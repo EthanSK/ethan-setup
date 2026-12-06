@@ -178,12 +178,22 @@
 .software-rail h2 { margin: 0 0 1px 5px; color: #bfc2c8; font-size: 11px; font-weight: 500; line-height: 1; text-shadow: 0 2px 8px #000; }
 .software-rail a, .software-rail button { display: flex; align-items: center; gap: 9px; width: max-content; max-width: 185px; color: #eeeae2; border: 1px solid #ffffff1b; border-radius: 11px; background: #14171cde; padding: 7px 10px 7px 7px; font-size: 10px; text-align: left; box-shadow: 0 3px 14px #0003; }
 .software-rail a:hover, .software-rail button:hover { border-color: #dfc599; background: #232a31; }
-.software-rail > :is(a, button) { position: relative; }
-.software-rail > :is(a, button)::after { content: attr(data-tooltip); position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); width: max-content; max-width: min(220px, 55vw); padding: 9px 12px; border: 1px solid #dfc59966; border-radius: 9px; background: #141a23; color: #eeeae2; font-size: 12px; line-height: 1.4; box-shadow: 0 4px 18px #0008; pointer-events: none; visibility: hidden; opacity: 0; }
-.software-rail:not([data-tooltip-dismissed]) > :is(a, button):focus-visible::after { visibility: visible; opacity: 1; }
-@media (hover: hover) and (pointer: fine) {
- .software-rail:not([data-tooltip-dismissed]) > :is(a, button):hover::after { visibility: visible; opacity: 1; }
+.software-tooltip {
+ position: fixed;
+ transform: translateY(-50%);
+ width: max-content;
+ max-width: min(220px, 55vw);
+ padding: 9px 12px;
+ border: 1px solid #dfc59966;
+ border-radius: 9px;
+ background: #141a23;
+ color: #eeeae2;
+ font-size: 12px;
+ line-height: 1.4;
+ box-shadow: 0 4px 18px #0008;
+ pointer-events: none;
 }
+.software-tooltip[hidden] { display: none; }
 .software-rail img { flex-shrink: 0; object-fit: contain; border-radius: 6px; }
 .project-rail img[hidden] { display: none; }
 .rail-symbol { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: #343a45; font: 21px ui-sans-serif, system-ui; }
@@ -322,7 +332,6 @@
  .software-rail img, .software-rail .rail-symbol { width: 25px; height: 25px; }
  .software-rail :is(a, button) span:not(.rail-symbol) { display: none; }
  .software-rail :is(a, button)[data-expanded="true"] span:not(.rail-symbol) { display: block; }
- .software-rail > :is(a, button)::after { content: none; }
  .room-intro { left: 18px; right: auto; bottom: 118px; padding: 14px 18px; }
  #enter-room { font-size: 27px; }
  .room-dock { bottom: 48px; max-width: calc(100% - 110px); width: max-content; right: 90px; left: 10px; margin: 0; }
