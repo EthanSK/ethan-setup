@@ -43,9 +43,9 @@ def room_image():
   </defs>
   <image width="1586" height="992" href="data:image/webp;base64,{original}"/>
   <image width="1586" height="992" href="data:image/webp;base64,{screens}" clip-path="url(#screens)"/>
-  <!-- Replace only the old webcam inset and its jagged border in the photographed OBS preview. -->
-  <path d="M1043 138 L1064 134 L1176 131 L1176 208 L1043 208 Z" fill="#141922"/>
-  <image x="1043" y="132" width="133" height="76" href="data:image/webp;base64,{obs_camera}"/>
+  <!-- Cover the previous webcam and put the smaller rounded inset in the recording preview's lower-right corner. -->
+  <path d="M1043 138 L1064 134 L1176 131 L1176 208 L1043 208 Z" fill="#12151d"/>
+  <image x="1107" y="164" width="66" height="38" href="data:image/webp;base64,{obs_camera}"/>
   <image width="1586" height="992" href="data:image/webp;base64,{dell}" clip-path="url(#dell)"/>
   <use href="#details" clip-path="url(#laptop)"/>
   <use href="#details" mask="url(#portrait)"/>

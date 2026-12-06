@@ -75,7 +75,7 @@ The sausage-leg hotspot links to [Tesco Finest 6 Pork Sausages 400G](https://www
 
 No raw portrait, private screenshot or demo recording is published. Clicking Dell opens its monitor product; separate Codex and OBS hotspots open public software examples, and Samsung opens its own product. The website never connects to Ethan's native apps.
 
-The OBS webcam inset uses Ethan’s 6 December 2026 screenshot of the current rounded camera frame. `docs/assets/obs-camera.webp` contains only the clipped camera image. The room compositor uses it in the photographed OBS preview, and the OBS example uses the same asset in Desktop + camera.
+The OBS webcam inset uses Ethan’s 6 December 2026 screenshot of the current rounded camera frame. `docs/assets/obs-camera.webp` contains only the clipped camera image. The room compositor places it in the lower-right corner of the photographed recording preview at about half the width of the old webcam. The OBS example uses the same asset in the lower-right corner of Desktop + camera.
 
 The separate head favicon remains the earlier edited cutout of Ethan's real short-hair portrait, documented in `image-prompts/head-icon.txt`; it is not an untouched crop.
 
