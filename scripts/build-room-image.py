@@ -13,6 +13,7 @@ def room_image():
     """Compose the selected portrait and existing inserts, then add the separate taped-headset layer. — GPT-6.1 Sol"""
     original = base64.b64encode((ASSETS / 'room.webp').read_bytes()).decode('ascii')
     screens = base64.b64encode((ASSETS / 'room-screens.webp').read_bytes()).decode('ascii')
+    obs_camera = base64.b64encode((ASSETS / 'obs-camera.webp').read_bytes()).decode('ascii')
     details = base64.b64encode((ASSETS / 'room-details.webp').read_bytes()).decode('ascii')
     dell = base64.b64encode((ASSETS / 'room-dell-legs.webp').read_bytes()).decode('ascii')
     massage = base64.b64encode((ASSETS / 'room-massage-guns.webp').read_bytes()).decode('ascii')
@@ -42,6 +43,9 @@ def room_image():
   </defs>
   <image width="1586" height="992" href="data:image/webp;base64,{original}"/>
   <image width="1586" height="992" href="data:image/webp;base64,{screens}" clip-path="url(#screens)"/>
+  <!-- Replace only the old webcam inset and its jagged border in the photographed OBS preview. -->
+  <path d="M1043 138 L1064 134 L1176 131 L1176 208 L1043 208 Z" fill="#141922"/>
+  <image x="1043" y="132" width="133" height="76" href="data:image/webp;base64,{obs_camera}"/>
   <image width="1586" height="992" href="data:image/webp;base64,{dell}" clip-path="url(#dell)"/>
   <use href="#details" clip-path="url(#laptop)"/>
   <use href="#details" mask="url(#portrait)"/>
