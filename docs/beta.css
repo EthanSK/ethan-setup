@@ -169,11 +169,6 @@
 .room-header .room-classic { font-size: 11px; padding: 10px 14px; background: #14171ee0; }
 .project-rail { position: fixed; z-index: 5; top: 73px; left: 25px; display: grid; gap: 14px; pointer-events: none; }
 .project-rail :is(a, button) { pointer-events: auto; }
-.featured-agentic-air-frying { background: #f0ebfa; color: #23172e; border: 1px solid #c4add6; }
-.featured-agentic-air-frying:hover { background: #fff9ff; border-color: #f4e6ff; }
-.featured-agentic-air-frying:focus-visible { outline: 2px solid #f4e6ff; outline-offset: 4px; }
-.rail-feature { display: flex; width: max-content; align-items: center; gap: 8px; padding: 8px 11px 8px 8px; border-radius: 11px; font-size: 13px; box-shadow: 0 3px 14px #0004; }
-.rail-feature img { flex: none; border-radius: 6px; }
 .software-rail { display: flex; flex-direction: column; gap: 7px; }
 .software-rail h2 { margin: 0 0 1px 5px; color: #bfc2c8; font-size: 11px; font-weight: 500; line-height: 1; text-shadow: 0 2px 8px #000; }
 .software-rail a, .software-rail button { display: flex; align-items: center; gap: 9px; width: max-content; max-width: 185px; color: #eeeae2; border: 1px solid #ffffff1b; border-radius: 11px; background: #14171cde; padding: 7px 10px 7px 7px; font-size: 10px; text-align: left; box-shadow: 0 3px 14px #0003; }

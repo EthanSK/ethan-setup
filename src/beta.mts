@@ -972,10 +972,9 @@ function createSkillCard([name, repo, description, icon]: DirectorySkill) {
 }
 requiredElement(".directory-skills").append(...skills.map(createSkillCard));
 
-const [airFryingPick, ...softwarePicks] = [...document.querySelectorAll<HTMLAnchorElement>(".project-rail [data-pick-summary]")]
+const softwarePicks = [...document.querySelectorAll<HTMLAnchorElement>(".project-rail [data-pick-summary]")]
   .map(link => createDirectoryCard(link.getAttribute("aria-label") ?? "", link.dataset.pickSummary ?? "", link.href, link.querySelector("img")?.src));
 requiredElement(".directory-picks .directory-card-grid").append(
-  airFryingPick,
   ...softwarePicks,
   createSkillCard(responsePreferencesSkill),
 );
