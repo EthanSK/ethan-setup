@@ -29,6 +29,15 @@ def room_image():
     <clipPath id="dell">
       <polygon points="452,313 811,326 807,473 454,468"/>
     </clipPath>
+    <clipPath id="obs-preview">
+      <polygon points="1044,85 1259,68 1259,212 1044,218"/>
+    </clipPath>
+    <clipPath id="obs-desktop-source">
+      <polygon points="1067,84 1172,76 1172,129 1067,132"/>
+    </clipPath>
+    <clipPath id="obs-page-bottom">
+      <rect x="1067" y="130" width="105" height="1"/>
+    </clipPath>
     <image id="details" width="1586" height="992" href="data:image/webp;base64,{details}"/>
     <filter id="portrait-edge"><feGaussianBlur stdDeviation="2"/></filter>
     <mask id="portrait" maskUnits="userSpaceOnUse" x="0" y="0" width="1586" height="992">
@@ -42,10 +51,19 @@ def room_image():
     </clipPath>
   </defs>
   <image width="1586" height="992" href="data:image/webp;base64,{original}"/>
-  <image width="1586" height="992" href="data:image/webp;base64,{screens}" clip-path="url(#screens)"/>
-  <!-- Remove the old webcam below the captured desktop, then overlay its replacement inside the desktop's bottom-right corner. -->
-  <path d="M1043 138 L1064 134 L1176 131 L1176 208 L1043 208 Z" fill="#12151d"/>
-  <image x="1138" y="111" width="32" height="18.3" transform="rotate(-1.5 1154 120)" href="data:image/webp;base64,{obs_camera}"/>
+  <image id="screen-layer" width="1586" height="992" href="data:image/webp;base64,{screens}" clip-path="url(#screens)"/>
+  <!-- Fill the OBS recording area with the existing captured desktop and put the new webcam in its bottom-right corner. -->
+  <g clip-path="url(#obs-preview)">
+    <path d="M1044 85 L1259 68 L1259 212 L1044 218 Z" fill="#e6dcc9"/>
+    <g transform="translate(1044 68) scale(1.972477) translate(-1065 -74)">
+      <use href="#screen-layer" clip-path="url(#obs-desktop-source)"/>
+    </g>
+    <!-- Extend the captured page background while preserving the mouse images' proportions. -->
+    <g transform="translate(1044 178.46) scale(2.047619 40) translate(-1067 -130)">
+      <use href="#screen-layer" clip-path="url(#obs-page-bottom)"/>
+    </g>
+    <image x="1159" y="153" width="96" height="55" transform="rotate(-1.5 1207 180.5)" href="data:image/webp;base64,{obs_camera}"/>
+  </g>
   <image width="1586" height="992" href="data:image/webp;base64,{dell}" clip-path="url(#dell)"/>
   <use href="#details" clip-path="url(#laptop)"/>
   <use href="#details" mask="url(#portrait)"/>
