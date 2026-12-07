@@ -43,9 +43,9 @@ def room_image():
   </defs>
   <image width="1586" height="992" href="data:image/webp;base64,{original}"/>
   <image width="1586" height="992" href="data:image/webp;base64,{screens}" clip-path="url(#screens)"/>
-  <!-- Cover the previous webcam and put the smaller rounded inset in the recording preview's lower-right corner. -->
+  <!-- Remove the old webcam below the captured desktop, then overlay its replacement inside the desktop's bottom-right corner. -->
   <path d="M1043 138 L1064 134 L1176 131 L1176 208 L1043 208 Z" fill="#12151d"/>
-  <image x="1107" y="164" width="66" height="38" href="data:image/webp;base64,{obs_camera}"/>
+  <image x="1138" y="111" width="32" height="18.3" transform="rotate(-1.5 1154 120)" href="data:image/webp;base64,{obs_camera}"/>
   <image width="1586" height="992" href="data:image/webp;base64,{dell}" clip-path="url(#dell)"/>
   <use href="#details" clip-path="url(#laptop)"/>
   <use href="#details" mask="url(#portrait)"/>
