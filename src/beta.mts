@@ -862,16 +862,17 @@ requiredElement("#shopping-software").addEventListener("click", () => {
 });
 
 const setupOnlyApps = [
+  { id: "control-hand", name: "Control Hand", url: "https://github.com/EthanSK/control-hand", icon: railIcon("Control Hand") ?? "" },
   { id: "hello-chat", name: "Hello Chat", url: "https://github.com/EthanSK/hello-chat", icon: railIcon("Hello Chat") ?? "" },
   { id: "the-fleet", name: "The Fleet", url: "https://github.com/EthanSK/the-fleet", icon: "https://raw.githubusercontent.com/EthanSK/the-fleet/main/desktop/Resources/FleetShips.png" },
   { id: "bambu-studio", name: "Bambu Studio", url: "https://github.com/bambulab/BambuStudio", icon: "https://raw.githubusercontent.com/bambulab/BambuStudio/master/resources/images/BambuStudio.png" },
 ];
 const ethanAppIds = new Set([
-  "agenticmouse", "voiceinkplusplus", "hello-chat", "the-fleet", "stats-widget-from-website",
+  "agenticmouse", "voiceinkplusplus", "hello-chat", "control-hand", "the-fleet", "stats-widget-from-website",
   "obs", "restream-chat-plus-plus", "obscene", "menu-bar-dock", "producer-player", "aiwallpaper",
 ]);
 const appUseOrder = new Map([
-  "chatgpt", "agenticmouse", "voiceinkplusplus", "hello-chat", "the-fleet", "google-chrome", "visual-studio-code", "stats-widget-from-website", "obs",
+  "chatgpt", "agenticmouse", "voiceinkplusplus", "hello-chat", "control-hand", "the-fleet", "google-chrome", "visual-studio-code", "stats-widget-from-website", "obs",
   "spotify", "mail", "notion", "restream-chat-plus-plus", "finder", "telegram",
   "activity-monitor", "claude", "terminal", "surfshark", "obscene",
   "karabiner-elements", "docker-desktop", "menu-bar-dock",
@@ -888,6 +889,7 @@ const appUseNotes: Record<string, string | undefined> = {
   agenticmouse: "Run app shortcuts and review code with either hand.",
   voiceinkplusplus: "Dictate to an agent with screenshots and selected text.",
   "hello-chat": "Start and stop Codex Voice with a wake phrase.",
+  "control-hand": "Turn down a YouTube video or bring up Spotify with a hand twist.",
   "the-fleet": "Use my other Macs for agent work and builds.",
   "google-chrome": "Browse and test websites.",
   "visual-studio-code": "Read and review code across agent worktrees.",
