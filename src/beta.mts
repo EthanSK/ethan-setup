@@ -510,11 +510,12 @@ function showMicrophoneSetup(item: GearItem) {
   const caption = document.createElement("figcaption"); caption.textContent = setup.imageCaption;
   figure.append(image, caption);
   const explanation = document.createElement("div");
-  for (const section of setup.sections) {
+  function addSection(section: { title: string; text: string }, parent: HTMLElement) {
     const heading = document.createElement("h2"); heading.textContent = section.title;
     const text = document.createElement("p"); text.textContent = section.text;
-    explanation.append(heading, text);
+    parent.append(heading, text);
   }
+  for (const section of setup.sections) addSection(section, explanation);
   const stepsHeading = document.createElement("h2"); stepsHeading.textContent = "Set it up";
   const steps = document.createElement("ol");
   for (const text of setup.steps) { const step = document.createElement("li"); step.textContent = text; steps.append(step); }
@@ -524,8 +525,28 @@ function showMicrophoneSetup(item: GearItem) {
     link.href = source.url; link.target = "_blank"; link.rel = "noopener noreferrer"; links.append(link);
   }
   const direct = document.createElement("a"); direct.href = "#microphone"; direct.className = "detail-link"; direct.textContent = "Direct link to this setup";
-  explanation.append(stepsHeading, steps, links, direct);
-  panel.replaceChildren(figure, explanation);
+  // Ethan’s “switch it off and on automatically” covers both input routing and receiver power.
+  const guide = document.createElement("section");
+  guide.className = "modmic-guide";
+  for (const section of setup.workflow) addSection(section, guide);
+  const instructions = document.createElement("details");
+  const summary = document.createElement("summary");
+  summary.textContent = "Set up the Mac helper";
+  const download = document.createElement("a");
+  download.className = "detail-link";
+  download.textContent = "Download Mac helper source (.zip)";
+  download.href = new URL("./modmic.zip?v=__SITE_VERSION__", import.meta.url).href;
+  download.download = "modmic.zip";
+  instructions.append(summary, download);
+  for (const section of setup.helper) {
+    addSection(section, instructions);
+    const command = document.createElement("pre");
+    command.textContent = section.command;
+    instructions.append(command);
+  }
+  explanation.append(stepsHeading, steps);
+  guide.append(instructions, links, direct);
+  panel.replaceChildren(figure, explanation, guide);
 }
 
 /** Keep H Chat's public destination stable; closing or switching away must not reopen the microphone on reload. — GPT-6.1 Sol */

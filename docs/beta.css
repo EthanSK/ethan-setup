@@ -225,6 +225,13 @@
 .room-detail .detail-heading > p:last-child { font-size: 12px; line-height: 1.6; margin: 0 0 20px; }
 .detail-heading .room-kicker { margin: 0; }
 .microphone-setup { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px; align-items: start; }
+.microphone-setup > * { min-width: 0; }
+.modmic-guide { grid-column: 1 / -1; border-top: 1px solid #ffffff29; padding-top: 24px; }
+.modmic-guide details { margin-top: 24px; border: 1px solid #ded0a955; border-radius: 14px; padding: 16px 20px; background: #101724; }
+.modmic-guide summary { cursor: pointer; color: #e6d6b6; font-weight: 600; }
+.modmic-guide summary:hover { color: white; }
+.modmic-guide summary:focus-visible { outline: 2px solid #ded0a9; outline-offset: 4px; }
+.modmic-guide pre { margin: 12px 0 0; padding: 12px; background: #080e17; color: #dce7f6; border-radius: 8px; white-space: pre-wrap; overflow-wrap: anywhere; font: 13px/1.6 ui-monospace, monospace; }
 .microphone-setup figure { width: 100%; max-width: 280px; margin: 0 auto; }
 .microphone-setup img { display: block; width: 100%; height: auto; border-radius: 14px; }
 .microphone-setup figcaption { margin-top: 10px; color: #b5bdce; font-size: 12px; line-height: 1.5; }

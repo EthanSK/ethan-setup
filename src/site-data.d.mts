@@ -20,6 +20,8 @@ export interface GearItem {
     imageCaption: string;
     sections: { title: string; text: string }[];
     steps: string[];
+    workflow: { title: string; text: string }[];
+    helper: { title: string; text: string; command: string }[];
     links: { label: string; url: string }[];
   };
   purchase: {

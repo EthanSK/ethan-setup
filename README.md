@@ -50,7 +50,7 @@ The sausage legs are intentional; their hotspot has a Tesco Finest product link 
 
 ## On my desk
 
-[Microphone setup](https://ethansk.github.io/ethan-setup/#microphone) opens my current ModMic Wireless arrangement directly. I wear the EPOS IMPACT 500 around my neck, with the ModMic taped to the **end** of its boom and set to omnidirectional mode. The dialog explains the mounting, suitable alternative boom headsets and separate microphone/playback choices. Its edited close-up and the room use the same local headset layer; the reference photo stays private.
+[Microphone setup](https://ethansk.github.io/ethan-setup/#microphone) shows how I wear the EPOS IMPACT 500 around my neck with the ModMic taped to the end of the boom. The [Mac guide and helper source](modmic/) cover automatic input switching, idle USB power control, the shared hub and how to resume.
 
 | Hardware | My model |
 | --- | --- |

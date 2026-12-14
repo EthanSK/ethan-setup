@@ -9,6 +9,8 @@ import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 
+from modmic_guide import source_archive
+
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'docs'
 OUTPUT = ROOT / '.build.noindex' / 'site'
@@ -50,6 +52,8 @@ def assemble_site(compiled: Path) -> None:
     for relative, path in sorted(files.items()):
         digest.update(relative.as_posix().encode())
         digest.update(path.read_bytes())
+    helper = source_archive()
+    digest.update(helper)
     version = digest.hexdigest()[:16]
     if OUTPUT.is_symlink():
         raise RuntimeError('Build output must not be a symbolic link')
@@ -69,6 +73,7 @@ def assemble_site(compiled: Path) -> None:
             target.write_text(content, encoding='utf-8')
         else:
             shutil.copyfile(path,target)
+    (OUTPUT/'modmic.zip').write_bytes(helper)
     (OUTPUT/'.nojekyll').touch()
     print(f'Built {len(files)} files in {OUTPUT}, version {version}')
 
