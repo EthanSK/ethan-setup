@@ -47,6 +47,8 @@ test('the curated app grids keep the selected apps and use a local Activity Moni
   const appsMade = grids['#apps-i-made'].links.map(name);
   const otherApps = new Map(grids['#apps-from-others'].links.map(link => [name(link), link]));
   for (const name of ['Hello Chat', 'The Fleet', 'Control Hand']) assert.ok(appsMade.includes(name), name);
+  const relay = grids['#apps-i-made'].links.find(link => name(link) === 'Scarlett to Headset Relay');
+  assert.equal(relay.href, 'https://ethansk.github.io/scarlett-headset-relay/');
   const fleet = grids['#apps-i-made'].links.find(link => name(link) === 'The Fleet');
   assert.equal(fleet.href, 'https://ethansk.github.io/the-fleet/');
   const controlHand = grids['#apps-i-made'].links.find(link => name(link) === 'Control Hand');

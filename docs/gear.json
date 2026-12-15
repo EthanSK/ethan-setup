@@ -423,7 +423,7 @@
       "18 inputs / 8 outputs"
     ],
     "evidence": "Connected hardware checked against Focusrite's generation identification guide, 8 September 2026",
-    "description": "My audio interface connects the microphone and speakers to my Mac for recording and playback.",
+    "description": "My Scarlett connects my speakers to my Mac. I use Scarlett to Headset Relay to hear the same mix on my EPOS headset without changing my recording setup.",
     "images": [
       {
         "src": "assets/products/scarlett-angled-view.webp",

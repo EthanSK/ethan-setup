@@ -12,6 +12,12 @@
     "description": "Dictate to agents with screenshots and selected text."
   },
   {
+    "name": "Scarlett to Headset Relay",
+    "repository": "EthanSK/scarlett-headset-relay",
+    "url": "https://github.com/EthanSK/scarlett-headset-relay",
+    "description": "Hear my Scarlett mix on the EPOS headset while my Mac stays on the Scarlett."
+  },
+  {
     "name": "Magic Wand",
     "repository": "EthanSK/magic-wand",
     "url": "https://ethansk.github.io/magic-wand/",

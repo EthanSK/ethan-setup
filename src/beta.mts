@@ -345,6 +345,7 @@ const topics: Record<string, [string, string, string] | undefined> = {
 const obsApp = linkedApp("obs");
 const railIcon = (name: string) => requiredElement<HTMLImageElement>(`.software-rail a[aria-label="${name}"] img`).getAttribute("src") ?? undefined;
 const relatedTools: Record<string, { name: string; url: string; icon?: string }> = {
+  relay: { name: "Scarlett to Headset Relay", url: "https://github.com/EthanSK/scarlett-headset-relay", icon: railIcon("Scarlett to Headset Relay") },
   mouse: { name: "Agentic Mouse", url: "https://ethansk.github.io/agentic-mouse/", icon: "./agentic-mouse-mark.svg?v=__SITE_VERSION__" },
   voice: { name: "Agent Flow", url: "https://ethansk.github.io/AgentFlow/", icon: "./assets/agentflow-icon.png?v=__SITE_VERSION__" },
   code: { name: "Better Git VS Code", url: "https://marketplace.visualstudio.com/items?itemName=EthanSK.better-git-vscode", icon: railIcon("Better Git VS Code") },
@@ -355,7 +356,7 @@ const relatedTools: Record<string, { name: string; url: string; icon?: string }>
 };
 const topicTools: Record<string, string[] | undefined> = {
   corsair: ["mouse", "voice", "code"], razer: ["mouse", "voice", "code"],
-  shure: ["voice", "obs"], scarlett: ["obs"], canon: ["obs"],
+  shure: ["voice", "obs"], scarlett: ["relay", "obs"], modmic: ["relay"], hs8: ["relay"], canon: ["obs"],
   samsung: ["obs", "aitum"],
   code: ["code", "mouse"], voice: ["voice", "mouse"], codex: ["replies"], obs: ["obs", "aitum", "restream"],
 }; // Link the tools documented for each item; keep hardware product links and separate room hotspots intact.
@@ -478,7 +479,7 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   if (!detail.open) detail.showModal();
   requiredElement(".detail-body", detail).scrollTop = 0;
   updateDialogNavigation();
-  updateMicrophoneLink(topic);
+  updateHardwareLink(topic);
   (trigger?.classList.contains("detail-nav") ? trigger : requiredElement(".detail-close")).focus({ preventScroll: true }); // Keep repeated arrow clicks and keyboard activation on the same control while content changes.
 }
 document.querySelectorAll<HTMLElement>("[data-topic]").forEach(button => button.addEventListener("click", () => openTopic(button.dataset.topic, button)));
@@ -486,7 +487,7 @@ document.querySelectorAll<HTMLElement>("[data-voice]").forEach(button => button.
 for (const button of dialogNavigation) button.addEventListener("click", () => openTopic(button.dataset.destination, button));
 requiredElement(".detail-close").addEventListener("click", () => detail.close());
 detail.addEventListener("close", () => {
-  updateMicrophoneLink();
+  updateHardwareLink();
   disposeGallery?.(); disposeGallery = null;
   productLoad?.abort();
   productViewer?.dispose(); productViewer = null; productRequest++;
@@ -549,20 +550,21 @@ function showMicrophoneSetup(item: GearItem) {
   panel.replaceChildren(figure, explanation, guide);
 }
 
-/** Keep H Chat's public destination stable; closing or switching away must not reopen the microphone on reload. — GPT-6.1 Sol */
-function updateMicrophoneLink(topic?: string) {
-  if (topic !== "modmic" && location.hash !== "#microphone") return;
+/** The relay and H Chat link to the same hardware dialogs as the room labels. */
+function updateHardwareLink(topic?: string) {
+  const fragment = topic === "modmic" ? "microphone" : topic === "scarlett" ? "scarlett" : "";
+  if (!fragment && !["#microphone", "#scarlett"].includes(location.hash)) return;
   const url = new URL(location.href);
-  url.hash = topic === "modmic" ? "microphone" : "";
+  url.hash = fragment;
   history.replaceState(history.state, "", url);
 }
 
-/** A fresh external link and later same-page links open the same real dialogue. — GPT-6.1 Sol */
-function openLinkedMicrophone() {
+function openLinkedHardware() {
   if (location.hash === "#microphone") openTopic("modmic");
-  else if (detail.open && detail.dataset.topic === "modmic") detail.close();
+  else if (location.hash === "#scarlett") openTopic("scarlett");
+  else if (detail.open && (detail.dataset.topic === "modmic" || detail.dataset.topic === "scarlett")) detail.close();
 }
-window.addEventListener("hashchange", openLinkedMicrophone);
+window.addEventListener("hashchange", openLinkedHardware);
 
 /** Cancel a held demo control when leaving its topic without clearing the review's staged files. */
 function stopDetailInteraction() {
@@ -883,17 +885,18 @@ requiredElement("#shopping-software").addEventListener("click", () => {
 });
 
 const setupOnlyApps = [
+  { id: "scarlett-headset-relay", name: "Scarlett to Headset Relay", url: "https://github.com/EthanSK/scarlett-headset-relay", icon: railIcon("Scarlett to Headset Relay") ?? "" },
   { id: "control-hand", name: "Control Hand", url: "https://github.com/EthanSK/control-hand", icon: railIcon("Control Hand") ?? "" },
   { id: "hello-chat", name: "Hello Chat", url: "https://github.com/EthanSK/hello-chat", icon: railIcon("Hello Chat") ?? "" },
   { id: "the-fleet", name: "The Fleet", url: "https://github.com/EthanSK/the-fleet", icon: "https://raw.githubusercontent.com/EthanSK/the-fleet/main/desktop/Resources/FleetShips.png" },
   { id: "bambu-studio", name: "Bambu Studio", url: "https://github.com/bambulab/BambuStudio", icon: "https://raw.githubusercontent.com/bambulab/BambuStudio/master/resources/images/BambuStudio.png" },
 ];
 const ethanAppIds = new Set([
-  "agenticmouse", "voiceinkplusplus", "hello-chat", "control-hand", "the-fleet", "stats-widget-from-website",
+  "agenticmouse", "voiceinkplusplus", "hello-chat", "scarlett-headset-relay", "control-hand", "the-fleet", "stats-widget-from-website",
   "obs", "restream-chat-plus-plus", "obscene", "menu-bar-dock", "producer-player", "aiwallpaper",
 ]);
 const appUseOrder = new Map([
-  "chatgpt", "agenticmouse", "voiceinkplusplus", "hello-chat", "control-hand", "the-fleet", "google-chrome", "visual-studio-code", "stats-widget-from-website", "obs",
+  "chatgpt", "agenticmouse", "voiceinkplusplus", "hello-chat", "scarlett-headset-relay", "control-hand", "the-fleet", "google-chrome", "visual-studio-code", "stats-widget-from-website", "obs",
   "spotify", "mail", "notion", "restream-chat-plus-plus", "finder", "telegram",
   "activity-monitor", "claude", "terminal", "surfshark", "obscene",
   "karabiner-elements", "docker-desktop", "menu-bar-dock",
@@ -909,6 +912,7 @@ const appUseNotes: Record<string, string | undefined> = {
   chatgpt: "Work with coding agents and review what they change.",
   agenticmouse: "Run app shortcuts and review code with either hand.",
   voiceinkplusplus: "Dictate to an agent with screenshots and selected text.",
+  "scarlett-headset-relay": "Hear my Scarlett mix on the EPOS headset while my Mac stays on the Scarlett.",
   "hello-chat": "Start and stop Codex Voice with a wake phrase.",
   "control-hand": "Turn down a YouTube video or bring up Spotify with a hand twist.",
   "the-fleet": "Use my other Macs for agent work and builds.",
@@ -1024,4 +1028,4 @@ for (const project of projects) {
   requiredElement(".directory-projects").append(card);
 }
 
-openLinkedMicrophone(); // Open only after all room controls and demo state have finished initializing.
+openLinkedHardware(); // Open only after all room controls and demo state have finished initializing.

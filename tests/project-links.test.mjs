@@ -35,6 +35,7 @@ test('the built sidebar and OBS example resolve project links before JavaScript 
   }
   const html = readFileSync(new URL('index.html', site), 'utf8');
   assert.match(html, /aria-label="Response Preferences" href="https:\/\/ethansk\.github\.io\/response-preferences\/"/);
+  assert.match(html, /aria-label="Scarlett to Headset Relay" href="https:\/\/ethansk\.github\.io\/scarlett-headset-relay\/"/);
   assert.doesNotMatch(html, /aria-label="Stats Widget"|data-topic="stats"/);
 });
 
