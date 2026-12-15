@@ -1,7 +1,7 @@
 {
   "agenticMouse": {
     "repository": "https://github.com/EthanSK/agentic-mouse",
-    "revision": "9ba5831b3980ebdcd7bf4653e420b055195609bc",
+    "revision": "696c743fbbcf9d4e313ec36760b0df7e45abdd48",
     "publishedMap": "https://ethansk.github.io/agentic-mouse/simulator-data.json"
   },
   "desktop": {
@@ -59,7 +59,7 @@
     "mouse-motion.mjs": "6b7925159f66627523575708856ef39c7c8e4b10064ade9695a9408a036bb68c",
     "native-hud.mjs": "aed43c1c68c6718469466e229cd1a443d82ea18a811f2b6e3c58ee3afea41b77",
     "showcase.css": "27af366703a8dd29443ca5d34ab7e4e0f217ed04afd5642abd38efbc26c14558",
-    "simulator-data.json": "ce23a94c8cdb07a1b3035dc7464069cef3a2d5e8e1574d8a5f222bf314ad52d0",
+    "simulator-data.json": "90b7b87e887e250088458d8f2b789ebf627c3c31143f1f0e30e0b0220501d626",
     "simulator.mjs": "49d8f0eb9a5363c04c9edfb2f5cfaadee234bbd8177fe7af45beed2dc398641c"
   }
 }
