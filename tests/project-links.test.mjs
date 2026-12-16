@@ -46,3 +46,19 @@ test('private coding rules and their walkthrough stay out of the public site', (
     assert.doesNotMatch(content, /aimvs-dev-skill|coding-in-typescript|vscode-detail|showSlide|mmcdw|aimvs\d+-/i, file);
   }
 });
+
+test('Mic Light is a public demo with a separate Hue hardware entry', () => {
+  const site = new URL('../.build.noindex/site/', import.meta.url);
+  const html = readFileSync(new URL('index.html',site),'utf8');
+  const projects = JSON.parse(readFileSync(new URL('projects.json',site)));
+  const demos = projects.filter(p => p.demoOnly && p.repository==='EthanSK/mic-light');
+  assert.equal(demos.length,1);
+  const url = projectLink(demos[0].url, websites);
+  assert.equal(url,'https://ethansk.github.io/mic-light/');
+  assert.ok(html.includes('aria-label="Mic Light" href="'+url+'"'));
+  const hue = JSON.parse(readFileSync(new URL('gear.json',site))).find(g=>g.id==='hue');
+  assert.equal(hue.lighting.rooms.flatMap(r=>r.lamps).length,12);
+  assert.equal(hue.purchase.quantity,2);
+  assert.ok(html.includes('data-topic="mic-light" data-x='));
+  assert.equal((html.match(/class="beta-disclaimer"/g)??[]).length,1);
+});

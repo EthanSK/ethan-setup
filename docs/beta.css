@@ -474,3 +474,47 @@
  .software-rail { gap: 4px; }
  .software-rail :is(img, .rail-symbol, .rail-initials) { width: 22px; height: 22px; }
 }
+
+/* Ceiling lights, the Tap dial examples and the public Mic Light performance. */
+.lighting { display:grid; grid-template-columns: minmax(320px, .92fr) 1fr; align-items:center; gap:clamp(24px,4vw,52px); margin-top:24px; }
+.lighting h2 { margin:0; font-size:21px; letter-spacing:-.025em; font-weight:600; }
+.lighting p { margin:7px 0 16px; color:#c6cbd8; font: 15px/1.5 system-ui,sans-serif; }
+.lighting a, #try-lights { color:#eed5aa; text-decoration:underline; text-underline-offset:4px; }
+#try-lights { margin:0 0 20px; border:0; background:none; padding:0; font-weight:600; }
+.lights-map { padding:clamp(18px,2vw,32px); border-radius:24px; background:radial-gradient(85% 62% at 78% 25%,#282748,transparent),#0b0d16; }
+.lights-map p, .lights-map label { font-size:14px; color:#d4cddd; }
+.lights-map label { display:flex; justify-content:space-between; margin:16px 0 6px; }
+#hue-level { width:100%; accent-color:#f1d6b1; cursor:pointer; }
+#hue-rooms { padding:16px 0; }
+#hue-rooms > div { display:grid; grid-template-columns:minmax(94px,1fr) repeat(4,minmax(28px,45px)); align-items:center; min-height:42px; font-size:14px; }
+.hue-lamp { display:block; justify-self:center; width:22px; height:22px; border-radius:50%; background:radial-gradient(circle at 42% 38%,white,hsl(var(--hue) 98% 77%) 40%,hsl(var(--hue) 96% 54%)); box-shadow:0 0 14px 3px hsl(var(--hue) 99% 63% / .55),0 0 36px 12px hsl(var(--hue) 95% 60% / .22); }
+#dial { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+#dial button { padding:10px 0; background:#ffffff12; border-radius:18px; font-weight:650; }
+#dial button:hover { background:#ffffff22; }
+#dial button[aria-pressed=true] { background:#f7dfbf; color:#161323; }
+#mic-light-detail iframe { width:100%; height:clamp(390px,32vw,458px); display:block; border:0; border-radius:22px; background:#211632; }
+@media(max-width:960px) {
+ .lighting { grid-template-columns:1fr; }
+ #mic-light-detail iframe { height:660px; }
+}
+@media(max-width:560px) {
+ #mic-light-detail iframe { height:610px; }
+ .lights-map { padding:16px 12px; }
+ #hue-rooms > div { grid-template-columns:minmax(79px,1fr) repeat(4,minmax(21px,40px)); font-size:13px; }
+ .hue-lamp { width:17px; height:17px; }
+}
+.room-hints { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:11px; color:#bdc0c4; }
+#focus-lights { font:inherit; background:none; border:none; color:#f3d9bd; padding:6px 0; }
+#focus-lights::before { content:""; display:inline-block; width:8px; height:8px; margin-right:7px; border-radius:50%; background:#a2f5ff; box-shadow:0 0 9px #64cbe8; }
+#focus-lights:hover { text-decoration:underline; text-underline-offset:3px; }
+.desk-pair { width:100%; height:135px; border-radius:16px; margin-bottom:16px; background:linear-gradient(90deg,#0c0f1922,transparent,#0c0f1922),url("./assets/room.svg?v=__SITE_VERSION__") calc(50% + 212px) 0 / auto 680px no-repeat,#0e1017; }
+#mic-light-detail { height:auto; border:none; aspect-ratio:auto; margin-top:12px; }
+#dial button { border:1px solid #ffffff25; }
+@media(max-width:420px){ .room-hints { flex-wrap:wrap; gap:4px; } }
+@media(max-width:520px) {
+ /* Keep both names under the bulbs, clear of the software bar. */
+ .overhead .room-hotspots button:is([data-topic="hue"],[data-topic="mic-light"]) .hotspot-label {
+   left:50%; right:auto; top:calc(100% + 20px); transform:translateX(-50%); opacity:1; pointer-events:auto;
+ }
+ .overhead .room-hotspots [data-topic="hue"] .hotspot-label { margin-left:8px; }
+}

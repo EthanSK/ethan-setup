@@ -15,6 +15,10 @@ export interface GearItem {
   description: string;
   specs: string[];
   images: ProductPhoto[];
+  lighting?: {
+    rooms: { name: string; lamps: string[] }[];
+    dial: string;
+  };
   microphoneSetup?: {
     imageAlt: string;
     imageCaption: string;
@@ -43,6 +47,7 @@ export interface AppEntry {
 export interface ProjectEntry {
   name: string;
   repository: string;
+  demoOnly?: boolean;
   url: string;
   description?: string;
   icon?: string;

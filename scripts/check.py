@@ -41,7 +41,7 @@ def check():
             if not (file.parent / spec.split('?')[0]).exists():
                 raise ValueError(f'Missing module: {spec}')
     gear = json.loads((ROOT / 'docs/gear.json').read_text())
-    expected = {'corsair','razer','macbook','hs8','scarlett','flx4','macmini','akai','modmic','shure','dell','canon','samsung','bigknob','drive','desk','chair','d6pro','q2mini','cupilo'}
+    expected = {'corsair','razer','macbook','hs8','scarlett','flx4','macmini','akai','modmic','shure','dell','canon','samsung','bigknob','drive','desk','chair','hue','d6pro','q2mini','cupilo'}
     assert {item['id'] for item in gear} == expected
     assert len(gear) == len(expected)
     for item in gear:
@@ -53,7 +53,7 @@ def check():
         assert (purchase['url'] is None) == (purchase['retailer'] is None)
         if purchase['url']:
             assert purchase['url'].startswith('https://')
-        assert purchase['quantity'] == (2 if item['id'] in {'hs8', 'cupilo'} else 1)
+        assert purchase['quantity'] == (2 if item['id'] in {'hs8', 'cupilo', 'hue'} else 1)
         assert item['images'], f"Product gallery is empty: {item['id']}"
         assert len({image['angle'] for image in item['images']}) == len(item['images'])
         for image in item['images']:

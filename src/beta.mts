@@ -10,12 +10,14 @@ import { createHeroMouse } from "./hero-mice.mjs";
 import { createProductGallery } from "./product-gallery.mjs";
 import { createFrameView } from "./frame-view.mjs";
 import { projectLink } from "./project-links.mjs";
+import { setupLighting } from "./lighting.mjs";
 import { setupSoftwareRail } from "./software-rail.mjs";
 
 const stage = requiredElement("#room-stage");
 const canvas = requiredElement<HTMLCanvasElement>("#room-canvas");
 const roomStatus = requiredElement("#room-status");
 const detail = requiredElement<HTMLDialogElement>("#room-detail");
+const musicView = createFrameView(requiredElement("#mic-light-detail"));
 const screenView = createFrameView(requiredElement("#screen-detail"), "desktop-frame");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const gear: GearItem[] = await fetch(new URL("./gear.json?v=__SITE_VERSION__", import.meta.url)).then(response => { if (!response.ok) throw new Error("Hardware data did not load"); return response.json(); });
@@ -140,12 +142,19 @@ function draw(now = 0) {
     for (let i = 0; i < items.length; i++) items[i][axis] = Math.max(min + i * gap, Math.min(max - (items.length - 1 - i) * gap, items[i][axis])); // Reserve space for every arrow before clamping so several items cannot pile up at a corner.
     for (let i = 1; i < items.length; i++) items[i][axis] = Math.max(items[i][axis], items[i-1][axis] + gap);
   }
+  // In the overhead view the entire desk projects onto one edge. Leave the bulbs clear.
+  const overhead = projection.y > roomHeight * .14 && projected.some(p => p.button.dataset.topic === "hue" && !p.outside);
+  stage.classList.toggle("overhead", overhead);
   const labelRects: { left: number; right: number; top: number; bottom: number }[] = [];
   for (const {button,rawX,rawY,x,y,outside} of projected.sort((a,b) => Number(a.outside) - Number(b.outside))) { // Give objects in the area being explored label space before distant edge arrows.
+    if (overhead && outside && button.dataset.topic !== "mic-light") {
+      button.hidden = true;
+      continue;
+    }
     button.classList.toggle("offscreen", outside);
     button.style.setProperty("--arrow-angle", `${Math.atan2(rawY - y, rawX - x) + Math.PI / 2}rad`);
     const labelWidth = hotspotWidths.get(button) || 120;
-    const labelLeft = x + labelWidth + 25 > width - 18;
+    const labelLeft = (button.dataset.topic === "hue" && x > Math.max(left, 72) + labelWidth + 25) || x + labelWidth + 25 > width - 18;
     button.classList.toggle("label-left", labelLeft);
     const box = {left: labelLeft ? x - labelWidth - 16 : x + 18, right: labelLeft ? x - 18 : x + labelWidth + 16, top:y-15, bottom:y+15};
     const collides = labelRects.some(other => box.left < other.right + 10 && box.right > other.left - 10 && box.top < other.bottom + 8 && box.bottom > other.top - 8);
@@ -333,6 +342,7 @@ document.querySelectorAll<HTMLElement>("[data-view]").forEach(button => button.a
 const topics: Record<string, [string, string, string] | undefined> = {
   corsair: ["Right hand · Agentic Mouse", "Corsair Scimitar", "Twelve thumb controls for working with agents, with the top button for Agent Flow dictation."],
   razer: ["Left hand · Agentic Mouse", "Razer Naga", "The same controls mirrored for my left hand, so I can switch whenever I want."],
+  "mic-light": ["Philips Hue · Mac app", "Mic Light", "Try the lights with a voice, a Codex reply or an original music loop. Sound starts off. This demo can’t access your microphone or your lights."],
   codex: ["", "Codex", ""],
   obs: ["", "OBS", ""],
   wand: ["My current prototype", "Magic Wand", ""],
@@ -345,6 +355,7 @@ const topics: Record<string, [string, string, string] | undefined> = {
 const obsApp = linkedApp("obs");
 const railIcon = (name: string) => requiredElement<HTMLImageElement>(`.software-rail a[aria-label="${name}"] img`).getAttribute("src") ?? undefined;
 const relatedTools: Record<string, { name: string; url: string; icon?: string }> = {
+  lights: { name: "Mic Light", url: "https://github.com/EthanSK/mic-light", icon: railIcon("Mic Light") },
   relay: { name: "Scarlett to Headset Relay", url: "https://github.com/EthanSK/scarlett-headset-relay", icon: railIcon("Scarlett to Headset Relay") },
   mouse: { name: "Agentic Mouse", url: "https://ethansk.github.io/agentic-mouse/", icon: "./agentic-mouse-mark.svg?v=__SITE_VERSION__" },
   voice: { name: "Agent Flow", url: "https://ethansk.github.io/AgentFlow/", icon: "./assets/agentflow-icon.png?v=__SITE_VERSION__" },
@@ -356,9 +367,10 @@ const relatedTools: Record<string, { name: string; url: string; icon?: string }>
 };
 const topicTools: Record<string, string[] | undefined> = {
   corsair: ["mouse", "voice", "code"], razer: ["mouse", "voice", "code"],
-  shure: ["voice", "obs"], scarlett: ["relay", "obs"], modmic: ["relay"], hs8: ["relay"], canon: ["obs"],
+  hue: ["lights"], "mic-light": ["lights"], flx4: ["lights"],
+  shure: ["voice", "obs", "lights"], scarlett: ["relay", "obs"], modmic: ["relay", "lights"], hs8: ["relay", "lights"], canon: ["obs"],
   samsung: ["obs", "aitum"],
-  code: ["code", "mouse"], voice: ["voice", "mouse"], codex: ["replies"], obs: ["obs", "aitum", "restream"],
+  code: ["code", "mouse"], voice: ["voice", "mouse"], codex: ["replies", "lights"], obs: ["obs", "aitum", "restream"],
 }; // Link the tools documented for each item; keep hardware product links and separate room hotspots intact.
 /** Follow nearby photo anchors once around the desk, keeping related demos beside their hardware. */
 function buildDialogRoute() {
@@ -425,8 +437,8 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   description.textContent = copy[2];
   description.hidden = !copy[2];
   const mouse = topic === "razer" || topic === "corsair";
-  const panel = mouse ? "mouse" : topic === "modmic" ? "microphone" : ["code", "voice", "sausages", "wand"].includes(topic) ? topic : (topic === "codex" || topic === "obs") ? "screen" : "hardware"; // Hardware opens its product; separate nearby Codex and OBS hotspots own the software views, never combined monitor/software labels (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
-  for (const name of ["mouse", "code", "voice", "hardware", "screen", "sausages", "wand", "microphone"]) requiredElement(`#${name}-detail`).hidden = name !== panel;
+  const panel = mouse ? "mouse" : topic === "modmic" ? "microphone" : ["code", "voice", "sausages", "wand", "hue", "mic-light"].includes(topic) ? topic : (topic === "codex" || topic === "obs") ? "screen" : "hardware"; // Hardware opens its product; separate nearby Codex and OBS hotspots own the software views, never combined monitor/software labels (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
+  for (const name of ["mouse", "code", "voice", "hardware", "screen", "sausages", "wand", "microphone", "hue", "mic-light"]) requiredElement(`#${name}-detail`).hidden = name !== panel;
   const toolLinks = requiredElement("#detail-tools");
   toolLinks.replaceChildren();
   if (topic === "macbook") {
@@ -473,15 +485,36 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   if (topic === "code") updateReview();
   if (topic === "voice") updateVoice();
   if (topic === "modmic" && item) showMicrophoneSetup(item);
+  if (topic === "mic-light") {
+    // Embed the same public performance visitors can open from Software. No local app or bridge access.
+    musicView.load(new URL("?embed=1", projectLink(relatedTools.lights.url, projectWebsites)).href, "Mic Light", "Try Mic Light");
+  }
   if (panel === "hardware") showHardware(topic);
   if (panel === "screen") showScreen(topic);
-  if (item && panel !== "microphone") disposeGallery = createProductGallery(requiredElement(mouse ? ".mouse-media" : ".product-media"), requiredElement(mouse ? ".beta-mice" : ".product-stage"), item);
+  if (item && panel !== "microphone" && panel !== "hue") disposeGallery = createProductGallery(requiredElement(mouse ? ".mouse-media" : ".product-media"), requiredElement(mouse ? ".beta-mice" : ".product-stage"), item);
   if (!detail.open) detail.showModal();
   requiredElement(".detail-body", detail).scrollTop = 0;
   updateDialogNavigation();
   updateHardwareLink(topic);
   (trigger?.classList.contains("detail-nav") ? trigger : requiredElement(".detail-close")).focus({ preventScroll: true }); // Keep repeated arrow clicks and keyboard activation on the same control while content changes.
 }
+const hue = gearById.get("hue");
+if (hue) setupLighting(hue);
+// "See the lights" shows the ceiling even when the opening crop stays on Ethan's legs.
+requiredElement("#focus-lights").addEventListener("click", () => {
+  const button = requiredElement<HTMLButtonElement>('.room-hotspots [data-topic="hue"]');
+  if (!renderer || !hue) return openTopic("hue", requiredElement("#focus-lights"));
+  focusPoint = { x: 0, y: 0 };
+  zoom(.68);
+  const { limitX, limitY } = roomProjection(target.zoom);
+  const other = requiredElement<HTMLButtonElement>('.room-hotspots [data-topic="mic-light"]');
+  const middle = (hue.x + Number(other.dataset.x)) / 2;
+  target.panX = THREE.MathUtils.clamp((middle - .5) * roomWidth, -limitX, limitX);
+  target.panY = limitY;
+  render();
+  button.focus({ preventScroll:true });
+});
+requiredElement("#try-lights").addEventListener("click", () => openTopic("mic-light"));
 document.querySelectorAll<HTMLElement>("[data-topic]").forEach(button => button.addEventListener("click", () => openTopic(button.dataset.topic, button)));
 document.querySelectorAll<HTMLElement>("[data-voice]").forEach(button => button.addEventListener("click", () => openTopic("voice", button)));
 for (const button of dialogNavigation) button.addEventListener("click", () => openTopic(button.dataset.destination, button));
@@ -552,8 +585,8 @@ function showMicrophoneSetup(item: GearItem) {
 
 /** The relay and H Chat link to the same hardware dialogs as the room labels. */
 function updateHardwareLink(topic?: string) {
-  const fragment = topic === "modmic" ? "microphone" : topic === "scarlett" ? "scarlett" : "";
-  if (!fragment && !["#microphone", "#scarlett"].includes(location.hash)) return;
+  const fragment = topic === "modmic" ? "microphone" : topic && ["scarlett", "hue", "mic-light"].includes(topic) ? topic : "";
+  if (!fragment && !["#microphone", "#scarlett", "#hue", "#mic-light"].includes(location.hash)) return;
   const url = new URL(location.href);
   url.hash = fragment;
   history.replaceState(history.state, "", url);
@@ -562,12 +595,14 @@ function updateHardwareLink(topic?: string) {
 function openLinkedHardware() {
   if (location.hash === "#microphone") openTopic("modmic");
   else if (location.hash === "#scarlett") openTopic("scarlett");
-  else if (detail.open && (detail.dataset.topic === "modmic" || detail.dataset.topic === "scarlett")) detail.close();
+  else if (location.hash === "#hue" || location.hash === "#mic-light") openTopic(location.hash.slice(1));
+  else if (detail.open && ["modmic", "scarlett", "hue", "mic-light"].includes(detail.dataset.topic ?? "")) detail.close();
 }
 window.addEventListener("hashchange", openLinkedHardware);
 
 /** Cancel a held demo control when leaving its topic without clearing the review's staged files. */
 function stopDetailInteraction() {
+  musicView.clear(); // Stop the loop when navigating or dismissing the dialog.
   requiredElement(".video-example").classList.remove("is-playing");
   videoPlaying = videoOwned || videoPlaying; // Leaving dictation cancels it and resumes only the example video it paused.
   recording = false; videoOwned = false;
@@ -1024,6 +1059,8 @@ for (const project of projects) {
   const website = projectLink(project.url, projectWebsites);
   const app = appsByWebsite.get(website);
   const icon = project.icon ?? railArtwork.get(website) ?? (app && directoryAppIcon(app));
+  // Private apps with a public demo appear under Apps without claiming a download or wizard installer.
+  if (project.demoOnly && !app) madeAppsGrid.append(createDirectoryCard(project.name, project.description || "", project.url, icon));
   const card = createDirectoryCard(project.name, project.description || "", project.url, icon);
   requiredElement(".directory-projects").append(card);
 }

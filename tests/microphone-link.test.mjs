@@ -52,3 +52,14 @@ test('relay link opens the Scarlett and switches to the microphone without losin
   runInNewContext('updateHardwareLink("scarlett"); updateHardwareLink()', context);
   assert.equal(location.href, 'https://ethansk.github.io/ethan-setup/?from=relay');
 });
+
+test('the hardware tour and public Mic Light demo have separate links and restore unrelated fragments', () => {
+  const { context, opened, location, detail } = fixture('https://ethansk.github.io/ethan-setup/?from=demo#hue');
+  runInNewContext('openLinkedHardware(); updateHardwareLink("mic-light"); openLinkedHardware()', context);
+  assert.deepEqual(opened, ['hue', 'mic-light']);
+  assert.equal(location.href,'https://ethansk.github.io/ethan-setup/?from=demo#mic-light');
+  detail.open = true; detail.dataset.topic = 'mic-light';
+  runInNewContext('updateHardwareLink(); openLinkedHardware()', context);
+  assert.equal(detail.open,false);
+  assert.equal(location.hash,'');
+});

@@ -18,6 +18,7 @@ def room_image():
     dell = base64.b64encode((ASSETS / 'room-dell-legs.webp').read_bytes()).decode('ascii')
     massage = base64.b64encode((ASSETS / 'room-massage-guns.webp').read_bytes()).decode('ascii')
     wand = base64.b64encode((ASSETS / 'magic-wand.png').read_bytes()).decode('ascii')
+    hue = base64.b64encode((ASSETS / 'products' / 'hue-pair.webp').read_bytes()).decode('ascii')
     modmic = base64.b64encode((ASSETS / 'room-modmic.png').read_bytes()).decode('ascii')
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1586" height="992" viewBox="0 0 1586 992">
   <title>Ethan's setup with his work screen and OBS layout</title>
@@ -49,6 +50,13 @@ def room_image():
     <clipPath id="massage-guns">
       <path d="M750 480 H882 V501 H925 V540 L912 549 L894 561 L869 574 L843 583 H750 Z"/>
     </clipPath>
+    <!-- Keep the glow inside the ceiling insert. All other room layers are untouched. -->
+    <linearGradient id="hueFalloff" x2="0" y2="1">
+      <stop offset=".91" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="hue-patch" maskUnits="userSpaceOnUse" x="332" y="-18" width="300" height="200">
+      <rect x="332" y="-18" width="300" height="200" fill="url(#hueFalloff)"/>
+    </mask>
   </defs>
   <image width="1586" height="992" href="data:image/webp;base64,{original}"/>
   <image id="screen-layer" width="1586" height="992" href="data:image/webp;base64,{screens}" clip-path="url(#screens)"/>
@@ -70,6 +78,7 @@ def room_image():
   <image x="750" y="480" width="180" height="110" href="data:image/webp;base64,{massage}" clip-path="url(#massage-guns)"/>
   <image x="420" y="660" width="300" height="45" href="data:image/png;base64,{wand}"/>
   <image x="1033" y="385" width="180" height="140" href="data:image/png;base64,{modmic}"/>
+  <image x="332" y="-18" width="300" height="200" href="data:image/webp;base64,{hue}" mask="url(#hue-patch)"/>
 </svg>
 '''  # Ethan selected the c220035 reference: preserve its exact portrait, body, sausage legs and room outside the requested Dell screen and local massage-gun inserts; do not reintroduce the later camera patch or full-frame regeneration (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
 

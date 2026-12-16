@@ -12,6 +12,13 @@
     "description": "Dictate to agents with screenshots and selected text."
   },
   {
+    "name": "Mic Light",
+    "repository": "EthanSK/mic-light",
+    "url": "https://github.com/EthanSK/mic-light",
+    "demoOnly": true,
+    "description": "Try the lights I use for my voice, Codex replies and music. The Mac app is private."
+  },
+  {
     "name": "Scarlett to Headset Relay",
     "repository": "EthanSK/scarlett-headset-relay",
     "url": "https://github.com/EthanSK/scarlett-headset-relay",

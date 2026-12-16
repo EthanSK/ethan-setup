@@ -15,12 +15,12 @@
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1586" />
   <meta property="og:image:height" content="992" />
-  <meta property="og:image:alt" content="Ethan reclining at his desk with two giant sausage legs coming out of his shorts, a Razer mouse on the left and a Corsair mouse in his right hand and the Magic Wand on the desk" />
+  <meta property="og:image:alt" content="Ethan reclining at his desk under two Hue bulbs with two giant sausage legs coming out of his shorts, a Razer mouse on the left and a Corsair mouse in his right hand and the Magic Wand on the desk" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Ethan’s setup" />
   <meta name="twitter:description" content="My desk, apps and mouse controls for working with agents." />
   <meta name="twitter:image" content="https://ethansk.github.io/ethan-setup/assets/sausage-legs-social.jpg?v=__SITE_VERSION__" />
-  <meta name="twitter:image:alt" content="Ethan reclining at his desk with two giant sausage legs coming out of his shorts, a Razer mouse on the left and a Corsair mouse in his right hand and the Magic Wand on the desk" />
+  <meta name="twitter:image:alt" content="Ethan reclining at his desk under two Hue bulbs with two giant sausage legs coming out of his shorts, a Razer mouse on the left and a Corsair mouse in his right hand and the Magic Wand on the desk" />
   <link rel="manifest" href="./site.webmanifest?v=__SITE_VERSION__" />
   <link rel="icon" href="./assets/ethan-head-16.png?v=__SITE_VERSION__" type="image/png" sizes="16x16" />
   <link rel="icon" href="./assets/ethan-head-32.png?v=__SITE_VERSION__" type="image/png" sizes="32x32" />
@@ -46,6 +46,7 @@
       <a aria-label="Better Git VS Code" data-pick-summary="Review and stage Git changes in VS Code." href="https://github.com/EthanSK/better-git-vscode"><img src="https://EthanSK.gallery.vsassets.io/_apis/public/gallery/publisher/EthanSK/extension/better-git-vscode/latest/assetbyname/Microsoft.VisualStudio.Services.Icons.Default" width="28" height="28" alt=""/><span>Better Git VS Code</span></a>
       <a aria-label="Response Preferences" href="https://github.com/EthanSK/response-preferences"><img src="https://ethansk.github.io/response-preferences/mark.svg" width="28" height="28" alt=""/><span>Response Preferences</span></a>
       <a aria-label="Hello Chat" href="https://github.com/EthanSK/hello-chat"><img src="https://ethansk.github.io/hello-chat/app-icon.png" width="28" height="28" alt=""/><span>Hello Chat</span></a>
+      <a aria-label="Mic Light" href="https://github.com/EthanSK/mic-light"><img src="https://ethansk.github.io/mic-light/mark.svg" width="28" height="28" alt=""/><span>Mic Light</span></a>
       <a aria-label="Scarlett to Headset Relay" href="https://github.com/EthanSK/scarlett-headset-relay"><img src="https://ethansk.github.io/scarlett-headset-relay/icon.png" width="28" height="28" alt=""/><span>Scarlett to Headset Relay</span></a>
       <a aria-label="Control Hand" href="https://github.com/EthanSK/control-hand"><img src="https://ethansk.github.io/control-hand/app-icon.svg" width="28" height="28" alt=""/><span>Control Hand</span></a>
       <a aria-label="Agentic Air Frying" data-pick-summary="Plan meals and coordinate both air fryer drawers." href="https://github.com/EthanSK/agentic-air-frying"><img src="https://ethansk.github.io/agentic-air-frying/assets/icon.png" width="28" height="28" alt=""/><span>Agentic Air Frying</span></a>
@@ -54,15 +55,16 @@
     </nav>
   </div>
   <main class="room-stage" id="room-stage">
-    <img class="room-poster" src="./assets/room.svg?v=__SITE_VERSION__" width="1586" height="992" alt="Ethan reclining at his desk with two giant sausage legs coming out of his shorts, a Razer mouse on the left and a Corsair mouse in his right hand and the Magic Wand on the desk" />
+    <img class="room-poster" src="./assets/room.svg?v=__SITE_VERSION__" width="1586" height="992" alt="Ethan reclining at his desk under two Hue bulbs with two giant sausage legs coming out of his shorts, a Razer mouse on the left and a Corsair mouse in his right hand and the Magic Wand on the desk" />
     <canvas id="room-canvas" tabindex="0" aria-label="Explore the desk. Drag to look around. Scroll or pinch to zoom; use up and down arrow keys to zoom; use left and right arrow keys to move sideways."></canvas>
     <div class="room-shade" aria-hidden="true"></div>
     <div class="room-intro">
       <button id="enter-room" type="button"><span class="wheel-prompt">Scroll to zoom</span><span class="touch-prompt">Pinch to zoom</span></button>
-      <p id="room-status" role="status">Loading the room…</p>
+      <div class="room-hints"><span id="room-status" role="status">Loading the room…</span><button type="button" id="focus-lights">See the lights ↑</button></div>
     </div>
     <div class="room-hotspots" aria-label="Explore my setup">
       <button type="button" data-directory="software" data-x="0.32" data-y="0.35" aria-label="Software I use"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label">Software I use</span></button>
+      <button type="button" data-topic="mic-light" data-x="0.341" data-y="0.143" aria-label="Mic Light"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label">Mic Light</span></button>
       <button type="button" data-topic="obs" data-x="0.80" data-y="0.20" aria-label="OBS"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label">OBS</span></button>
       <button type="button" data-topic="codex" data-x="0.43" data-y="0.34" aria-label="Codex"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label">Codex</span></button>
       <button type="button" data-topic="wand" data-x="0.36" data-y="0.685" aria-label="Magic Wand (WIP)"><span class="hotspot-dot" aria-hidden="true"></span><span class="hotspot-label">Magic Wand (WIP)</span></button>
@@ -79,6 +81,7 @@
       <button type="button" data-topic="corsair">Right mouse</button>
       <button type="button" data-topic="code">Review code</button>
       <button type="button" data-topic="voice">Dictation</button>
+      <button type="button" data-topic="hue">Lights</button>
       <button type="button" data-topic="wand">Magic Wand (WIP)</button>
       <button type="button" data-topic="codex">Codex</button><button type="button" data-topic="obs">OBS</button><button type="button" data-directory>Everything I use</button>
     </nav>
@@ -146,6 +149,29 @@
       <div class="product-media"><div class="product-stage"><canvas id="product-canvas" tabindex="0" aria-label="Drag to rotate the product; scroll to zoom; arrow keys rotate; Home resets"></canvas><div id="product-movement" hidden><select aria-label="Movement"></select><button type="button">Pause movement</button></div><button id="product-reset" type="button">Reset view ↻</button><p id="product-state" role="status">Loading 3D view…</p><button id="product-retry" type="button" hidden>Retry 3D view</button></div></div>
       <div class="product-info"><ul id="product-specs"></ul><button id="product-demo" type="button" class="detail-link" hidden></button><p class="detail-note">Drag to rotate, scroll to zoom</p></div>
     </div>
+    <div id="hue-detail" hidden>
+      <section class="lighting">
+        <div class="lights-map">
+          <h2 id="lamp-count"></h2>
+          <div id="hue-rooms"></div>
+          <p>Try a brightness button, then press it again for another colour mix. These are example scenes.</p>
+          <div id="dial" role="group" aria-label="Sample scenes from dim to bright"></div>
+          <label for="hue-level">Brightness <output id="hue-output" for="hue-level"></output></label>
+          <input type="range" min="0" max="100" id="hue-level" value="72">
+        </div>
+        <div class="lights-notes">
+          <div class="desk-pair" role="img" aria-label="Two colour bulbs suspended above the desk"></div>
+          <h2>Above my desk</h2>
+          <p>A Hue Bridge connects the lights to my Mac. Mic Light keeps two bulbs for conversation, even between calls. Spotify, Music and rekordbox get the spare lights in the rooms I choose.</p>
+          <button type="button" id="try-lights" class="detail-link">Try Mic Light →</button>
+          <h2><a id="dial-guide">Hue Tap dial ↗</a></h2>
+          <p>Four buttons take me from dim to bright. Each cycles through ten scenes. The starting scene moves on every day. Twist to dim, or hold a button to turn the lights off.</p>
+          <h2>Beyond the desk</h2>
+          <p>When I switch to the kitchen speaker, a kitchen light can follow the conversation too. I also use Prism across the bathroom and hallway, and Twin Decks for DJ lighting.</p>
+        </div>
+      </section>
+    </div>
+    <div id="mic-light-detail" class="frame-view" hidden></div>
     <div id="screen-detail" class="frame-view" hidden></div>
     <div id="sausages-detail" hidden><a class="detail-link" href="https://www.tesco.com/shop/en-GB/products/280002982">View product ↗</a></div>
     </div>

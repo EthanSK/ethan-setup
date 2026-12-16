@@ -412,6 +412,76 @@
     }
   },
   {
+    "id": "hue",
+    "name": "Philips Hue Lustre",
+    "label": "Philips Hue",
+    "x": 0.269,
+    "y": 0.151,
+    "url": "https://www.philips-hue.com/en-gb/p/hue-white-and-color-ambiance-spherique---ampoule-connectee-e14/8719514491229",
+    "specs": [
+      "White and colour ambiance",
+      "Two above the desk",
+      "Hue Bridge"
+    ],
+    "evidence": "Hue lamp inventory and desk assignments, December 2026. The fittings in the illustration are representative.",
+    "description": "The light above my desk brightens when I speak. The other one answers when Codex speaks. The rest can follow the music.",
+    "images": [
+      {
+        "src": "assets/products/hue-pair.webp",
+        "angle": "Desk lights · illustration",
+        "source": "https://www.philips-hue.com/en-gb/p/hue-white-and-color-ambiance-spherique---ampoule-connectee-e14/8719514491229"
+      }
+    ],
+    "purchase": {
+      "quantity": 2,
+      "retailer": null,
+      "url": null,
+      "note": "The two colour bulbs above my desk. The pictured cords and fittings are illustrative. The bridge and dial are separate."
+    },
+    "lighting": {
+      "rooms": [
+        {
+          "name": "Living room",
+          "lamps": [
+            "Desk · my voice",
+            "Desk · Codex",
+            "Candle",
+            "Candle"
+          ]
+        },
+        {
+          "name": "Kitchen",
+          "lamps": [
+            "Spot",
+            "Spot"
+          ]
+        },
+        {
+          "name": "Bedroom",
+          "lamps": [
+            "Main",
+            "Spot"
+          ]
+        },
+        {
+          "name": "Bathroom",
+          "lamps": [
+            "Spot",
+            "Spot",
+            "Spot"
+          ]
+        },
+        {
+          "name": "Hallway",
+          "lamps": [
+            "Candle"
+          ]
+        }
+      ],
+      "dial": "https://www.philips-hue.com/en-gb/support/connect-hue-product/accessories/tap-dial"
+    }
+  },
+  {
     "id": "scarlett",
     "name": "Focusrite Scarlett 18i8",
     "label": "Scarlett 18i8",
