@@ -5,6 +5,9 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { projectLink } from '../.build.noindex/site/project-links.mjs';
 
+const html = readFileSync(new URL('../.build.noindex/site/index.html', import.meta.url), 'utf8');
+const rail = html.split('<nav class="software-rail"')[1].split('</nav>')[0];
+
 function renderDirectoryCards() {
   const read = file => readFileSync(new URL(`../.build.noindex/site/${file}`, import.meta.url), 'utf8');
   const apps = JSON.parse(read('apps.json'));
@@ -36,17 +39,24 @@ function renderDirectoryCards() {
   };
   const requiredElement = selector => grids[selector];
   const cardContent = browserCode.slice(browserCode.indexOf('function artworkInitials'), browserCode.indexOf('const directory ='));
-  const directoryCards = browserCode.slice(browserCode.indexOf('const setupOnlyApps ='), browserCode.indexOf('window.addEventListener("message"'));
+  const directoryCards = browserCode.slice(browserCode.indexOf('const controlHandSite ='), browserCode.indexOf('window.addEventListener("message"'));
   runInNewContext(cardContent + directoryCards, {
     apps, projectWebsites, projectLink, requiredElement, document, URL,
     commandsApp: setupApp('commands'), lightsApp: setupApp('lights'),
-    railIcon: name => name === 'Control Hand'
-      ? 'https://ethansk.github.io/control-hand/app-icon.svg'
-      : '',
+    railIcon(name) {
+      const shortcut = rail.split('<a ').find(link => link.startsWith('aria-label="' + name + '"'));
+      assert.ok(shortcut, 'Missing shortcut for ' + name);
+      return shortcut.split('</a>')[0].match(/<img src="([^"]+)"/)[1];
+    },
     relatedTools: { replies: { icon: 'https://ethansk.github.io/response-preferences/mark.svg' } },
   });
   return grids;
 }
+
+test('Control Hand stays in Everything I use without a homepage shortcut', () => {
+  assert.match(rail, /id="show-directory"/);
+  assert.doesNotMatch(rail, /Control Hand|control-hand/i);
+});
 
 const name = card => card.children[1].children[0].textContent;
 
@@ -65,7 +75,9 @@ test('the curated app grids keep the selected apps and use a local Activity Moni
   assert.equal(relay.href, 'https://ethansk.github.io/scarlett-headset-relay/');
   const fleet = grids['#apps-i-made'].links.find(link => name(link) === 'The Fleet');
   assert.equal(fleet.href, 'https://ethansk.github.io/the-fleet/');
-  const controlHand = grids['#apps-i-made'].links.find(link => name(link) === 'Control Hand');
+  const [controlHand, ...duplicates] = grids['#apps-i-made'].links.filter(link => name(link) === 'Control Hand');
+  assert.ok(controlHand);
+  assert.equal(duplicates.length, 0);
   assert.equal(controlHand.href, 'https://ethansk.github.io/control-hand/');
   assert.equal(controlHand.children[0].children[1].src, 'https://ethansk.github.io/control-hand/app-icon.svg');
   for (const name of ['Amphetamine', 'Adobe Photoshop 2026', 'Ableton Live 12 Suite', 'Stay', 'iCUE', 'Focusrite Control', 'Razer', 'Unity Hub', 'Bambu Studio']) {

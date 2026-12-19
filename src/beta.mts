@@ -931,9 +931,12 @@ requiredElement("#shopping-software").addEventListener("click", () => {
   shopping.close(); openDirectory(shoppingTrigger, true);
 });
 
+// Ethan keeps Control Hand in Everything I use, outside the everyday shortcuts.
+// Resolve its artwork from the app site even when the sidebar has no such icon.
+const controlHandSite = projectWebsites["EthanSK/control-hand"];
 const setupOnlyApps = [
   { id: "scarlett-headset-relay", name: "Scarlett to Headset Relay", url: "https://github.com/EthanSK/scarlett-headset-relay", icon: railIcon("Scarlett to Headset Relay") ?? "" },
-  { id: "control-hand", name: "Control Hand", url: "https://github.com/EthanSK/control-hand", icon: railIcon("Control Hand") ?? "" },
+  { id: "control-hand", name: "Control Hand", url: controlHandSite, icon: new URL("app-icon.svg", controlHandSite).href },
   commandsApp, lightsApp,
   { id: "the-fleet", name: "The Fleet", url: "https://github.com/EthanSK/the-fleet", icon: "https://raw.githubusercontent.com/EthanSK/the-fleet/main/desktop/Resources/FleetShips.png" },
   { id: "bambu-studio", name: "Bambu Studio", url: "https://github.com/bambulab/BambuStudio", icon: "https://raw.githubusercontent.com/bambulab/BambuStudio/master/resources/images/BambuStudio.png" },
