@@ -48,7 +48,7 @@ switch CommandLine.arguments.dropFirst().first {""")
         return NativeMicrophones.select(id)
     },""")
     elif name == "modmic-idle.swift":
-        text = text[text.index("import Foundation"):]
+        text = text[text.index("import Foundation"):].replace("The always-listening H Chat,", "The always-listening voice assistant,")
         start = text.index("    static func obsIsIdle()")
         end = text.index("\n}", start)
         text = text[:start] + """    // The public example has no access to an OBS control connection.

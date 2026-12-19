@@ -47,7 +47,8 @@ export interface AppEntry {
 export interface ProjectEntry {
   name: string;
   repository: string;
-  demoOnly?: boolean;
+  setupApp?: "commands" | "lights";
+  iconFile?: string;
   url: string;
   description?: string;
   icon?: string;

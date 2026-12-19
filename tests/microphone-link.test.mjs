@@ -53,13 +53,20 @@ test('relay link opens the Scarlett and switches to the microphone without losin
   assert.equal(location.href, 'https://ethansk.github.io/ethan-setup/?from=relay');
 });
 
-test('the hardware tour and public Mic Light demo have separate links and restore unrelated fragments', () => {
+test('the hardware tour and public Lights Action demo have separate links and restore unrelated fragments', () => {
   const { context, opened, location, detail } = fixture('https://ethansk.github.io/ethan-setup/?from=demo#hue');
-  runInNewContext('openLinkedHardware(); updateHardwareLink("mic-light"); openLinkedHardware()', context);
-  assert.deepEqual(opened, ['hue', 'mic-light']);
-  assert.equal(location.href,'https://ethansk.github.io/ethan-setup/?from=demo#mic-light');
-  detail.open = true; detail.dataset.topic = 'mic-light';
+  runInNewContext('openLinkedHardware(); updateHardwareLink("lights-action"); openLinkedHardware()', context);
+  assert.deepEqual(opened, ['hue', 'lights-action']);
+  assert.equal(location.href,'https://ethansk.github.io/ethan-setup/?from=demo#lights-action');
+  detail.open = true; detail.dataset.topic = 'lights-action';
   runInNewContext('updateHardwareLink(); openLinkedHardware()', context);
   assert.equal(detail.open,false);
   assert.equal(location.hash,'');
+});
+
+test('a saved room bookmark opens the renamed demo and replaces just the old fragment', () => {
+  const { context, location, opened } = fixture('https://ethansk.github.io/ethan-setup/?from=room#mic-light');
+  runInNewContext('openLinkedHardware()', context);
+  assert.deepEqual(opened, ['lights-action']);
+  assert.equal(location.href, 'https://ethansk.github.io/ethan-setup/?from=room#lights-action');
 });

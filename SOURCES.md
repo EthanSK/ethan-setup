@@ -85,7 +85,7 @@ The 9 September 2026 ordering pass used local macOS app-usage records available 
 
 Hardware and project order are qualitative, based on the desk workflow and the way the tools are used. Everyday controls and development and recording tools lead, with older projects below. The public directory shows the curated order. All raw activity records, session text and local paths remain private.
 
-The setup-only app entries use branding from the [Hello Chat site](https://ethansk.github.io/hello-chat/), [The Fleet repository](https://github.com/EthanSK/the-fleet), [Control Hand site](https://ethansk.github.io/control-hand/), and [Bambu Studio repository](https://github.com/bambulab/BambuStudio). Hello Chat, The Fleet and Control Hand belong under Apps I made. Bambu Studio belongs under Apps from others. When the desktop inventory supplies the same app ID with a link, its metadata takes precedence.
+The setup-only app entries use branding from the [Hey Computer site](https://ethansk.github.io/hey-computer/), [Lights Action site](https://ethansk.github.io/lights-action/), [The Fleet repository](https://github.com/EthanSK/the-fleet), [Control Hand site](https://ethansk.github.io/control-hand/), and [Bambu Studio repository](https://github.com/bambulab/BambuStudio). Hey Computer, Lights Action, The Fleet and Control Hand belong under Apps I made. Bambu Studio belongs under Apps from others. When the desktop inventory supplies the same app ID with a link, its metadata takes precedence.
 
 The app directory follows Ethan’s shortlist in the site source. Activity Monitor uses a local PNG of the macOS app icon, which belongs to Apple. The desktop inventory remains the source for the other synced app metadata.
 
@@ -169,10 +169,10 @@ Edit the microphone entry in `docs/gear.json` and run `python3 scripts/modmic_gu
 
 [Scarlett to Headset Relay](https://ethansk.github.io/scarlett-headset-relay/) owns its icon, build instructions and silent switch demo. The working USB route was verified with a Scarlett 18i8 3rd Gen and EPOS BTD 900c. The headset receives a copy of the mix. The ModMic handles speech separately. The relay links back to the Scarlett and microphone dialogs. Device identifiers and local settings stay private.
 
-## Philips Hue and Mic Light
+## Philips Hue and Lights Action
 
-The December 2026 Hue inventory and Mic Light desk assignments identify a pair of colour Lustre bulbs above the desk. The diagram is a snapshot, never a live connection. Room membership is maintained in the Hue entry of `docs/gear.json`. The Tap dial shows illustrative palettes at four levels. Product and accessory links are references, not verified purchases. The cords and fittings are illustrative.
+The December 2026 Hue inventory and Lights Action desk assignments identify a pair of colour Lustre bulbs above the desk. The diagram is a snapshot, never a live connection. Room membership is maintained in the Hue entry of `docs/gear.json`. The Tap dial shows illustrative palettes at four levels. Product and accessory links are references, not verified purchases. The cords and fittings are illustrative.
 
 The isolated transparent bulb pair in `docs/assets/products/hue-pair.webp` is also the ceiling layer in `scripts/build-room-image.py`. Rebuild the room and sharing image together. The maximum insert area is x 332–632, y 0–182 on the 1586 × 992 canvas. Compare lossless renders and reject changes outside it.
 
-The public Mic Light site owns the playable demo. Its canonical destination is in `docs/project-websites.json`. The room embeds that same site with `?embed=1`; the public project card also appears under Apps as a demo, without offering the private Mac app for installation.
+The public Lights Action site owns the playable demo. Its canonical destination is in `docs/project-websites.json`. The room embeds the same site with `?embed=1`. The Software sidebar, Apps directory, Projects cards and demo read the app name, icon filename and repository from `docs/projects.json`. Both Lights Action and Hey Computer have public Mac releases.

@@ -12,11 +12,20 @@
     "description": "Dictate to agents with screenshots and selected text."
   },
   {
-    "name": "Mic Light",
-    "repository": "EthanSK/mic-light",
-    "url": "https://github.com/EthanSK/mic-light",
-    "demoOnly": true,
-    "description": "Try the lights I use for my voice, Codex replies and music. The Mac app is private."
+    "name": "Hey Computer",
+    "repository": "EthanSK/hey-computer",
+    "url": "https://github.com/EthanSK/hey-computer",
+    "setupApp": "commands",
+    "iconFile": "app-icon.png",
+    "description": "Start and end Codex Voice, switch apps and control playback by voice."
+  },
+  {
+    "name": "Lights Action",
+    "repository": "EthanSK/lights-action",
+    "url": "https://github.com/EthanSK/lights-action",
+    "setupApp": "lights",
+    "iconFile": "mark.svg",
+    "description": "Try the Philips Hue lights I use for my voice, Codex replies and music."
   },
   {
     "name": "Scarlett to Headset Relay",

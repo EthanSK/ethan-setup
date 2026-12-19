@@ -282,8 +282,7 @@
           "url": "https://antlionaudio.com/blogs/news/introducing-modmic-wireless"
         },
         {
-          "label": "H Chat",
-          "url": "https://ethansk.github.io/hello-chat/"
+          "setupApp": "commands"
         },
         {
           "label": "Agent Flow",
@@ -297,7 +296,7 @@
       "workflow": [
         {
           "title": "Which apps follow the switch?",
-          "text": "Use System Default in Agent Flow and H Chat to follow the Mac input. Check H Chat’s priority list and the Codex Voice input separately. My OBS++ recording has a dedicated ModMic source. After moving the receiver, check that source’s meter and a recording. A fixed source can stay silent even while the Mac input works."
+          "text": "Use System Default in Agent Flow and __COMMANDS_NAME__ to follow the Mac input. Check __COMMANDS_NAME__’s priority list and the Codex Voice input separately. My OBS++ recording has a dedicated ModMic source. After moving the receiver, check that source’s meter and a recording. A fixed source can stay silent even while the Mac input works."
         },
         {
           "title": "When the mic goes off",
@@ -309,7 +308,7 @@
         },
         {
           "title": "After 30 minutes away",
-          "text": "With Antlion selected, the helper needs 30 minutes of quiet, unmuted mic audio and 30 minutes without Mac input. About a second of sound at or above −42 dBFS within five seconds resets the quiet timer. A brief blip can pass. Playback, calls, other capture apps, busy or unreachable OBS++ and an unexpected USB layout can block the cut. The helper checks that Scarlett took over before disconnecting anything. H Chat’s wake listener and the Sound settings meter are allowed to keep listening."
+          "text": "With Antlion selected, the helper needs 30 minutes of quiet, unmuted mic audio and 30 minutes without Mac input. About a second of sound at or above −42 dBFS within five seconds resets the quiet timer. A brief blip can pass. Playback, calls, other capture apps, busy or unreachable OBS++ and an unexpected USB layout can block the cut. The helper checks that Scarlett took over before disconnecting anything. __COMMANDS_NAME__’s wake listener and the Sound settings meter are allowed to keep listening."
         },
         {
           "title": "What actually loses power?",

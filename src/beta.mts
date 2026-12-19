@@ -17,7 +17,7 @@ const stage = requiredElement("#room-stage");
 const canvas = requiredElement<HTMLCanvasElement>("#room-canvas");
 const roomStatus = requiredElement("#room-status");
 const detail = requiredElement<HTMLDialogElement>("#room-detail");
-const musicView = createFrameView(requiredElement("#mic-light-detail"));
+const musicView = createFrameView(requiredElement("#lights-action-detail"));
 const screenView = createFrameView(requiredElement("#screen-detail"), "desktop-frame");
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const gear: GearItem[] = await fetch(new URL("./gear.json?v=__SITE_VERSION__", import.meta.url)).then(response => { if (!response.ok) throw new Error("Hardware data did not load"); return response.json(); });
@@ -147,7 +147,7 @@ function draw(now = 0) {
   stage.classList.toggle("overhead", overhead);
   const labelRects: { left: number; right: number; top: number; bottom: number }[] = [];
   for (const {button,rawX,rawY,x,y,outside} of projected.sort((a,b) => Number(a.outside) - Number(b.outside))) { // Give objects in the area being explored label space before distant edge arrows.
-    if (overhead && outside && button.dataset.topic !== "mic-light") {
+    if (overhead && outside && button.dataset.topic !== "lights-action") {
       button.hidden = true;
       continue;
     }
@@ -339,10 +339,20 @@ document.querySelectorAll<HTMLElement>("[data-view]").forEach(button => button.a
   if (button.dataset.view === "room") requiredElement("#enter-room").focus({ preventScroll: true });
 }));
 
+// Reuse the links built from projects.json, including their actual icon paths.
+function setupApp(role: "commands" | "lights") {
+  const link = requiredElement<HTMLAnchorElement>('.software-rail a[data-setup-app="' + role + '"]');
+  const { id, summary } = link.dataset;
+  const name = link.getAttribute("aria-label");
+  if (!name || !id || !summary) throw new Error("Incomplete software link for " + role);
+  return { id, name, summary, url: link.href, icon: requiredElement<HTMLImageElement>("img", link).src };
+}
+const lightsApp = setupApp("lights");
+const commandsApp = setupApp("commands");
 const topics: Record<string, [string, string, string] | undefined> = {
   corsair: ["Right hand · Agentic Mouse", "Corsair Scimitar", "Twelve thumb controls for working with agents, with the top button for Agent Flow dictation."],
   razer: ["Left hand · Agentic Mouse", "Razer Naga", "The same controls mirrored for my left hand, so I can switch whenever I want."],
-  "mic-light": ["Philips Hue · Mac app", "Mic Light", "Try the lights with a voice, a Codex reply or an original music loop. Sound starts off. This demo can’t access your microphone or your lights."],
+  "lights-action": ["Philips Hue · Mac app", lightsApp.name, "Try the lights with a voice, a Codex reply or an original music loop. Sound starts off. This demo can’t access your microphone or your lights."],
   codex: ["", "Codex", ""],
   obs: ["", "OBS", ""],
   wand: ["My current prototype", "Magic Wand", ""],
@@ -355,7 +365,7 @@ const topics: Record<string, [string, string, string] | undefined> = {
 const obsApp = linkedApp("obs");
 const railIcon = (name: string) => requiredElement<HTMLImageElement>(`.software-rail a[aria-label="${name}"] img`).getAttribute("src") ?? undefined;
 const relatedTools: Record<string, { name: string; url: string; icon?: string }> = {
-  lights: { name: "Mic Light", url: "https://github.com/EthanSK/mic-light", icon: railIcon("Mic Light") },
+  lights: lightsApp,
   relay: { name: "Scarlett to Headset Relay", url: "https://github.com/EthanSK/scarlett-headset-relay", icon: railIcon("Scarlett to Headset Relay") },
   mouse: { name: "Agentic Mouse", url: "https://ethansk.github.io/agentic-mouse/", icon: "./agentic-mouse-mark.svg?v=__SITE_VERSION__" },
   voice: { name: "Agent Flow", url: "https://ethansk.github.io/AgentFlow/", icon: "./assets/agentflow-icon.png?v=__SITE_VERSION__" },
@@ -367,7 +377,7 @@ const relatedTools: Record<string, { name: string; url: string; icon?: string }>
 };
 const topicTools: Record<string, string[] | undefined> = {
   corsair: ["mouse", "voice", "code"], razer: ["mouse", "voice", "code"],
-  hue: ["lights"], "mic-light": ["lights"], flx4: ["lights"],
+  hue: ["lights"], "lights-action": ["lights"], flx4: ["lights"],
   shure: ["voice", "obs", "lights"], scarlett: ["relay", "obs"], modmic: ["relay", "lights"], hs8: ["relay", "lights"], canon: ["obs"],
   samsung: ["obs", "aitum"],
   code: ["code", "mouse"], voice: ["voice", "mouse"], codex: ["replies", "lights"], obs: ["obs", "aitum", "restream"],
@@ -437,8 +447,8 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   description.textContent = copy[2];
   description.hidden = !copy[2];
   const mouse = topic === "razer" || topic === "corsair";
-  const panel = mouse ? "mouse" : topic === "modmic" ? "microphone" : ["code", "voice", "sausages", "wand", "hue", "mic-light"].includes(topic) ? topic : (topic === "codex" || topic === "obs") ? "screen" : "hardware"; // Hardware opens its product; separate nearby Codex and OBS hotspots own the software views, never combined monitor/software labels (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
-  for (const name of ["mouse", "code", "voice", "hardware", "screen", "sausages", "wand", "microphone", "hue", "mic-light"]) requiredElement(`#${name}-detail`).hidden = name !== panel;
+  const panel = mouse ? "mouse" : topic === "modmic" ? "microphone" : ["code", "voice", "sausages", "wand", "hue", "lights-action"].includes(topic) ? topic : (topic === "codex" || topic === "obs") ? "screen" : "hardware"; // Hardware opens its product; separate nearby Codex and OBS hotspots own the software views, never combined monitor/software labels (task 01a07944-b48e-7e43-8c2f-34b9cfe3df70).
+  for (const name of ["mouse", "code", "voice", "hardware", "screen", "sausages", "wand", "microphone", "hue", "lights-action"]) requiredElement(`#${name}-detail`).hidden = name !== panel;
   const toolLinks = requiredElement("#detail-tools");
   toolLinks.replaceChildren();
   if (topic === "macbook") {
@@ -485,9 +495,9 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   if (topic === "code") updateReview();
   if (topic === "voice") updateVoice();
   if (topic === "modmic" && item) showMicrophoneSetup(item);
-  if (topic === "mic-light") {
+  if (topic === "lights-action") {
     // Embed the same public performance visitors can open from Software. No local app or bridge access.
-    musicView.load(new URL("?embed=1", projectLink(relatedTools.lights.url, projectWebsites)).href, "Mic Light", "Try Mic Light");
+    musicView.load(new URL("?embed=1", projectLink(relatedTools.lights.url, projectWebsites)).href, lightsApp.name, "Try " + lightsApp.name);
   }
   if (panel === "hardware") showHardware(topic);
   if (panel === "screen") showScreen(topic);
@@ -507,14 +517,14 @@ requiredElement("#focus-lights").addEventListener("click", () => {
   focusPoint = { x: 0, y: 0 };
   zoom(.68);
   const { limitX, limitY } = roomProjection(target.zoom);
-  const other = requiredElement<HTMLButtonElement>('.room-hotspots [data-topic="mic-light"]');
+  const other = requiredElement<HTMLButtonElement>('.room-hotspots [data-topic="lights-action"]');
   const middle = (hue.x + Number(other.dataset.x)) / 2;
   target.panX = THREE.MathUtils.clamp((middle - .5) * roomWidth, -limitX, limitX);
   target.panY = limitY;
   render();
   button.focus({ preventScroll:true });
 });
-requiredElement("#try-lights").addEventListener("click", () => openTopic("mic-light"));
+requiredElement("#try-lights").addEventListener("click", () => openTopic("lights-action"));
 document.querySelectorAll<HTMLElement>("[data-topic]").forEach(button => button.addEventListener("click", () => openTopic(button.dataset.topic, button)));
 document.querySelectorAll<HTMLElement>("[data-voice]").forEach(button => button.addEventListener("click", () => openTopic("voice", button)));
 for (const button of dialogNavigation) button.addEventListener("click", () => openTopic(button.dataset.destination, button));
@@ -583,20 +593,22 @@ function showMicrophoneSetup(item: GearItem) {
   panel.replaceChildren(figure, explanation, guide);
 }
 
-/** The relay and H Chat link to the same hardware dialogs as the room labels. */
+/** The relay and Hey Computer link to the same hardware dialogs as the room labels. */
 function updateHardwareLink(topic?: string) {
-  const fragment = topic === "modmic" ? "microphone" : topic && ["scarlett", "hue", "mic-light"].includes(topic) ? topic : "";
-  if (!fragment && !["#microphone", "#scarlett", "#hue", "#mic-light"].includes(location.hash)) return;
+  const fragment = topic === "modmic" ? "microphone" : topic && ["scarlett", "hue", "lights-action"].includes(topic) ? topic : "";
+  if (!fragment && !["#microphone", "#scarlett", "#hue", "#lights-action"].includes(location.hash)) return;
   const url = new URL(location.href);
   url.hash = fragment;
   history.replaceState(history.state, "", url);
 }
 
 function openLinkedHardware() {
+  // Keep saved room bookmarks working without ever loading the retired website.
+  if (location.hash === "#mic-light") updateHardwareLink("lights-action");
   if (location.hash === "#microphone") openTopic("modmic");
   else if (location.hash === "#scarlett") openTopic("scarlett");
-  else if (location.hash === "#hue" || location.hash === "#mic-light") openTopic(location.hash.slice(1));
-  else if (detail.open && ["modmic", "scarlett", "hue", "mic-light"].includes(detail.dataset.topic ?? "")) detail.close();
+  else if (location.hash === "#hue" || location.hash === "#lights-action") openTopic(location.hash.slice(1));
+  else if (detail.open && ["modmic", "scarlett", "hue", "lights-action"].includes(detail.dataset.topic ?? "")) detail.close();
 }
 window.addEventListener("hashchange", openLinkedHardware);
 
@@ -922,16 +934,16 @@ requiredElement("#shopping-software").addEventListener("click", () => {
 const setupOnlyApps = [
   { id: "scarlett-headset-relay", name: "Scarlett to Headset Relay", url: "https://github.com/EthanSK/scarlett-headset-relay", icon: railIcon("Scarlett to Headset Relay") ?? "" },
   { id: "control-hand", name: "Control Hand", url: "https://github.com/EthanSK/control-hand", icon: railIcon("Control Hand") ?? "" },
-  { id: "hello-chat", name: "Hello Chat", url: "https://github.com/EthanSK/hello-chat", icon: railIcon("Hello Chat") ?? "" },
+  commandsApp, lightsApp,
   { id: "the-fleet", name: "The Fleet", url: "https://github.com/EthanSK/the-fleet", icon: "https://raw.githubusercontent.com/EthanSK/the-fleet/main/desktop/Resources/FleetShips.png" },
   { id: "bambu-studio", name: "Bambu Studio", url: "https://github.com/bambulab/BambuStudio", icon: "https://raw.githubusercontent.com/bambulab/BambuStudio/master/resources/images/BambuStudio.png" },
 ];
 const ethanAppIds = new Set([
-  "agenticmouse", "voiceinkplusplus", "hello-chat", "scarlett-headset-relay", "control-hand", "the-fleet", "stats-widget-from-website",
+  "agenticmouse", "voiceinkplusplus", commandsApp.id, lightsApp.id, "scarlett-headset-relay", "control-hand", "the-fleet", "stats-widget-from-website",
   "obs", "restream-chat-plus-plus", "obscene", "menu-bar-dock", "producer-player", "aiwallpaper",
 ]);
 const appUseOrder = new Map([
-  "chatgpt", "agenticmouse", "voiceinkplusplus", "hello-chat", "scarlett-headset-relay", "control-hand", "the-fleet", "google-chrome", "visual-studio-code", "stats-widget-from-website", "obs",
+  "chatgpt", "agenticmouse", "voiceinkplusplus", commandsApp.id, lightsApp.id, "scarlett-headset-relay", "control-hand", "the-fleet", "google-chrome", "visual-studio-code", "stats-widget-from-website", "obs",
   "spotify", "mail", "notion", "restream-chat-plus-plus", "finder", "telegram",
   "activity-monitor", "claude", "terminal", "surfshark", "obscene",
   "karabiner-elements", "docker-desktop", "menu-bar-dock",
@@ -948,7 +960,8 @@ const appUseNotes: Record<string, string | undefined> = {
   agenticmouse: "Run app shortcuts and review code with either hand.",
   voiceinkplusplus: "Dictate to an agent with screenshots and selected text.",
   "scarlett-headset-relay": "Hear my Scarlett mix on the EPOS headset while my Mac stays on the Scarlett.",
-  "hello-chat": "Start and stop Codex Voice with a wake phrase.",
+  [commandsApp.id]: commandsApp.summary,
+  [lightsApp.id]: lightsApp.summary,
   "control-hand": "Turn down a YouTube video or bring up Spotify with a hand twist.",
   "the-fleet": "Use my other Macs for agent work and builds.",
   "google-chrome": "Browse and test websites.",
@@ -1059,8 +1072,6 @@ for (const project of projects) {
   const website = projectLink(project.url, projectWebsites);
   const app = appsByWebsite.get(website);
   const icon = project.icon ?? railArtwork.get(website) ?? (app && directoryAppIcon(app));
-  // Private apps with a public demo appear under Apps without claiming a download or wizard installer.
-  if (project.demoOnly && !app) madeAppsGrid.append(createDirectoryCard(project.name, project.description || "", project.url, icon));
   const card = createDirectoryCard(project.name, project.description || "", project.url, icon);
   requiredElement(".directory-projects").append(card);
 }

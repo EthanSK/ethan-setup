@@ -49,7 +49,7 @@ function room(viewportWidth = 390, viewportHeight = 844) {
   let frameID = 0, time = 0;
   const source = readFileSync(new URL('../.build.noindex/site/beta.mjs', import.meta.url), 'utf8');
   const cameraCode = source.slice(source.indexOf('const view ='), source.indexOf('async function createRoom()'));
-  const gestureCode = source.slice(source.indexOf('stage.addEventListener("wheel"'), source.indexOf('const topics ='));
+  const gestureCode = source.slice(source.indexOf('stage.addEventListener("wheel"'), source.indexOf('function setupApp('));
   const context = {
     THREE, Element, stage, canvas, window, document, detail: { open: false }, directory: { open: false },
     requiredElement: selector => requiredElement(selector, document),

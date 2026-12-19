@@ -58,7 +58,7 @@ enum IdleChecks {
         return ids
     }
 
-    // The always-listening H Chat, Sound settings meter and our own detector
+    // The always-listening voice assistant, Sound settings meter and our own detector
     // keep the audio device busy. Calls and other capture clients veto shutdown.
     // The public build waits for OBS to close. — GPT-6.3 Astra
     static func usage() -> (blocked: String?, obs: Bool) {

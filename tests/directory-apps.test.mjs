@@ -9,6 +9,13 @@ function renderDirectoryCards() {
   const read = file => readFileSync(new URL(`../.build.noindex/site/${file}`, import.meta.url), 'utf8');
   const apps = JSON.parse(read('apps.json'));
   const projectWebsites = JSON.parse(read('project-websites.json'));
+  const projects = JSON.parse(read('projects.json'));
+  function setupApp(role) {
+    const project = projects.find(item => item.setupApp === role);
+    const url = projectLink(project.url, projectWebsites);
+    return { id: project.repository.split('/')[1], name: project.name, summary: project.description,
+      url, icon: new URL(project.iconFile, url).href };
+  }
   const browserCode = read('beta.mjs');
   const grid = () => ({ links: [], append(...links) { this.links.push(...links); } });
   const grids = {
@@ -32,9 +39,10 @@ function renderDirectoryCards() {
   const directoryCards = browserCode.slice(browserCode.indexOf('const setupOnlyApps ='), browserCode.indexOf('window.addEventListener("message"'));
   runInNewContext(cardContent + directoryCards, {
     apps, projectWebsites, projectLink, requiredElement, document, URL,
+    commandsApp: setupApp('commands'), lightsApp: setupApp('lights'),
     railIcon: name => name === 'Control Hand'
       ? 'https://ethansk.github.io/control-hand/app-icon.svg'
-      : 'https://ethansk.github.io/hello-chat/app-icon.png',
+      : '',
     relatedTools: { replies: { icon: 'https://ethansk.github.io/response-preferences/mark.svg' } },
   });
   return grids;
@@ -46,7 +54,13 @@ test('the curated app grids keep the selected apps and use a local Activity Moni
   const grids = renderDirectoryCards();
   const appsMade = grids['#apps-i-made'].links.map(name);
   const otherApps = new Map(grids['#apps-from-others'].links.map(link => [name(link), link]));
-  for (const name of ['Hello Chat', 'The Fleet', 'Control Hand']) assert.ok(appsMade.includes(name), name);
+  for (const name of ['Hey Computer', 'Lights Action', 'The Fleet', 'Control Hand']) assert.ok(appsMade.includes(name), name);
+  for (const [label, slug, file] of [['Hey Computer','hey-computer','app-icon.png'], ['Lights Action','lights-action','mark.svg']]) {
+    const cards = grids['#apps-i-made'].links.filter(link => name(link) === label);
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0].href, 'https://ethansk.github.io/' + slug + '/');
+    assert.equal(cards[0].children[0].children[1].src, cards[0].href + file);
+  }
   const relay = grids['#apps-i-made'].links.find(link => name(link) === 'Scarlett to Headset Relay');
   assert.equal(relay.href, 'https://ethansk.github.io/scarlett-headset-relay/');
   const fleet = grids['#apps-i-made'].links.find(link => name(link) === 'The Fleet');

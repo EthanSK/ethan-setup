@@ -10,8 +10,26 @@ FILES = ("README.md", "build.sh", "main.swift", "modmic-idle.swift", "modmic-tes
          "modmic-usb.c", "modmic-usb.h", "audio-control-input.plist")
 
 
+def gear_data():
+    """Share the project names and destinations between the room and the downloadable guide."""
+    docs = ROOT / "docs"
+    projects = json.loads((docs / "projects.json").read_text())
+    websites = json.loads((docs / "project-websites.json").read_text())
+    apps = {p["setupApp"]: p for p in projects if "setupApp" in p}
+    gear = json.loads((docs / "gear.json").read_text())
+    setup = next(item["microphoneSetup"] for item in gear if item["id"] == "modmic")
+    for link in setup["links"]:
+        if "setupApp" in link:
+            app = apps[link.pop("setupApp")]
+            link.update(label=app["name"], url=websites[app["repository"]])
+    for group in ("sections", "workflow", "helper"):
+        for section in setup[group]:
+            section["text"] = section["text"].replace("__COMMANDS_NAME__", apps["commands"]["name"])
+    return gear
+
+
 def markdown():
-    gear = json.loads((ROOT / "docs/gear.json").read_text())
+    gear = gear_data()
     item = next(entry for entry in gear if entry["id"] == "modmic")
     setup = item["microphoneSetup"]
     parts = ["# " + item["name"] + " on a Mac",
