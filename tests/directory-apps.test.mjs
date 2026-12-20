@@ -64,8 +64,8 @@ test('the curated app grids keep the selected apps and use a local Activity Moni
   const grids = renderDirectoryCards();
   const appsMade = grids['#apps-i-made'].links.map(name);
   const otherApps = new Map(grids['#apps-from-others'].links.map(link => [name(link), link]));
-  for (const name of ['Hey Computer', 'Lights Action', 'The Fleet', 'Control Hand']) assert.ok(appsMade.includes(name), name);
-  for (const [label, slug, file] of [['Hey Computer','hey-computer','app-icon.png'], ['Lights Action','lights-action','mark.svg']]) {
+  for (const name of ['Hey Mac', 'Lights Action', 'The Fleet', 'Control Hand']) assert.ok(appsMade.includes(name), name);
+  for (const [label, slug, file] of [['Hey Mac','hey-mac','app-icon.png'], ['Lights Action','lights-action','mark.svg']]) {
     const cards = grids['#apps-i-made'].links.filter(link => name(link) === label);
     assert.equal(cards.length, 1);
     assert.equal(cards[0].href, 'https://ethansk.github.io/' + slug + '/');

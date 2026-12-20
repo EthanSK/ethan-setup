@@ -101,7 +101,7 @@ def assemble_site(compiled: Path) -> None:
                 content = setup_links(content, projects, websites)
             elif relative.as_posix() == 'gear.json':
                 content = json.dumps(gear_data(), ensure_ascii=False, indent=2) + '\n'
-            elif relative.parent.name == 'hey-computer' and path.suffix == '.html':
+            elif relative.parent.name == 'hey-mac' and path.suffix == '.html':
                 content = content.replace('__COMMANDS_NAME__', escape(command_app['name']))
             if path.suffix == '.html':
                 content = re.sub(r'href="(https://github\.com/[^"\s]+)"', project_link, content) # Static sidebar and OBS links use the same verified destinations as dynamically created cards.
@@ -110,7 +110,8 @@ def assemble_site(compiled: Path) -> None:
             shutil.copyfile(path,target)
     # Existing Google consent pages and saved policy links still use this path.
     # Serve the same generated pages from both addresses without a second source.
-    shutil.copytree(OUTPUT / 'hey-computer', OUTPUT / 'hey-chat')
+    for previous in ('hey-chat', 'hey-computer'):
+        shutil.copytree(OUTPUT / 'hey-mac', OUTPUT / previous)
     (OUTPUT/'modmic.zip').write_bytes(helper)
     (OUTPUT/'.nojekyll').touch()
     print(f'Built {len(files)} files in {OUTPUT}, version {version}')

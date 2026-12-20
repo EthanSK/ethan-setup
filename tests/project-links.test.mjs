@@ -56,7 +56,7 @@ test('Lights Action is a public demo with a separate Hue hardware entry', () => 
   const url = projectLink(demos[0].url, websites);
   assert.equal(url,'https://ethansk.github.io/lights-action/');
   assert.ok(html.includes('aria-label="Lights Action" href="'+url+'"'));
-  for (const [role, label, slug, file] of [['commands','Hey Computer','hey-computer','app-icon.png'], ['lights','Lights Action','lights-action','mark.svg']]) {
+  for (const [role, label, slug, file] of [['commands','Hey Mac','hey-mac','app-icon.png'], ['lights','Lights Action','lights-action','mark.svg']]) {
     const matches = projects.filter(p => p.setupApp === role);
     assert.equal(matches.length, 1);
     const project = matches[0], target = projectLink(project.url, websites);
@@ -78,9 +78,9 @@ test('Lights Action is a public demo with a separate Hue hardware entry', () => 
 test('published app names and links stay current, including setup guides and the room', () => {
   const site = new URL('../.build.noindex/site/', import.meta.url);
   for (const file of ['index.html', 'beta.mjs', 'beta.css', 'gear.json', 'projects.json', 'project-websites.json', 'apps.json',
-    'hey-computer/index.html', 'hey-computer/privacy.html', 'hey-computer/terms.html']) {
+    'hey-mac/index.html', 'hey-mac/privacy.html', 'hey-mac/terms.html']) {
     const content = readFileSync(new URL(file,site),'utf8');
-    assert.doesNotMatch(content, /\b(?:(?:Hello|Hey|H) Chat|Mic Light|Light Cue)\b|\/(?:hello-chat|mic-light|light-cue)(?:[/"#?]|$)/i, file);
+    assert.doesNotMatch(content, /\b(?:(?:Hello|Hey|H) Chat|Hey Computer|Mic Light|Light Cue)\b|\/(?:hey-computer|hello-chat|mic-light|light-cue)(?:[/"#?]|$)/i, file);
     assert.doesNotMatch(content, /__(?:LIGHTS|COMMANDS)_(?:LINK|NAME)__/);
   }
 });
@@ -95,8 +95,10 @@ test('the microphone guide and Google consent pages use the same command app', (
   const md = readFileSync(new URL('../modmic/README.md',import.meta.url),'utf8');
   assert.ok(md.includes('[' + command.name + '](' + url + ')'));
   for (const page of ['index.html', 'privacy.html', 'terms.html']) {
-    const document = readFileSync(new URL('hey-computer/' + page,site),'utf8');
+    const document = readFileSync(new URL('hey-mac/' + page,site),'utf8');
     assert.ok(document.includes(command.name));
-    assert.equal(readFileSync(new URL('hey-chat/' + page,site),'utf8'), document);
+    for (const previous of ['hey-chat', 'hey-computer']) {
+      assert.equal(readFileSync(new URL(previous + '/' + page,site),'utf8'), document);
+    }
   }
 });

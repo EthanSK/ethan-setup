@@ -21,7 +21,7 @@ The ModMic uses a Bluetooth link to its own Antlion USB receiver. Keep the recei
 
 ## Which apps follow the switch?
 
-Use System Default in Agent Flow and Hey Computer to follow the Mac input. Check Hey Computer’s priority list and the Codex Voice input separately. My OBS++ recording has a dedicated ModMic source. After moving the receiver, check that source’s meter and a recording. A fixed source can stay silent even while the Mac input works.
+Use System Default in Agent Flow and Hey Mac to follow the Mac input. Check Hey Mac’s priority list and the Codex Voice input separately. My OBS++ recording has a dedicated ModMic source. After moving the receiver, check that source’s meter and a recording. A fixed source can stay silent even while the Mac input works.
 
 ## When the mic goes off
 
@@ -33,7 +33,7 @@ Tap while connected to mute or unmute. Hold for about two seconds and release to
 
 ## After 30 minutes away
 
-With Antlion selected, the helper needs 30 minutes of quiet, unmuted mic audio and 30 minutes without Mac input. About a second of sound at or above −42 dBFS within five seconds resets the quiet timer. A brief blip can pass. Playback, calls, other capture apps, busy or unreachable OBS++ and an unexpected USB layout can block the cut. The helper checks that Scarlett took over before disconnecting anything. Hey Computer’s wake listener and the Sound settings meter are allowed to keep listening.
+With Antlion selected, the helper needs 30 minutes of quiet, unmuted mic audio and 30 minutes without Mac input. About a second of sound at or above −42 dBFS within five seconds resets the quiet timer. A brief blip can pass. Playback, calls, other capture apps, busy or unreachable OBS++ and an unexpected USB layout can block the cut. The helper checks that Scarlett took over before disconnecting anything. Hey Mac’s wake listener and the Sound settings meter are allowed to keep listening.
 
 ## What actually loses power?
 
@@ -129,4 +129,4 @@ Disable idle shutdown and wait for the receiver to return. Turn off monitoring a
 
 ## Links
 
-[ModMic modes](https://antlionaudio.com/blogs/faqs/what-do-the-symbols-near-the-mic-mean) · [EPOS IMPACT 500](https://www.eposaudio.com/en/epos-products/impact-500/) · [Power button and shutdown](https://antlionaudio.com/blogs/faqs/how-do-i-turn-off-the-modmic-wireless) · [Antlion wireless link](https://antlionaudio.com/blogs/news/introducing-modmic-wireless) · [Hey Computer](https://ethansk.github.io/hey-computer/) · [Agent Flow](https://ethansk.github.io/AgentFlow/) · [Mac helper on GitHub](https://github.com/EthanSK/ethan-setup/tree/main/modmic)
+[ModMic modes](https://antlionaudio.com/blogs/faqs/what-do-the-symbols-near-the-mic-mean) · [EPOS IMPACT 500](https://www.eposaudio.com/en/epos-products/impact-500/) · [Power button and shutdown](https://antlionaudio.com/blogs/faqs/how-do-i-turn-off-the-modmic-wireless) · [Antlion wireless link](https://antlionaudio.com/blogs/news/introducing-modmic-wireless) · [Hey Mac](https://ethansk.github.io/hey-mac/) · [Agent Flow](https://ethansk.github.io/AgentFlow/) · [Mac helper on GitHub](https://github.com/EthanSK/ethan-setup/tree/main/modmic)

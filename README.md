@@ -83,7 +83,7 @@ Special Picks includes [Agentic Air Frying](https://ethansk.github.io/agentic-ai
 
 The Software sidebar has name tooltips for its icon shortcuts. On phones it stays vertical and collapsed: tap an icon to reveal its name, then tap the same item again to open it. Tapping another item changes the revealed name.
 
-The Software sidebar links only public projects, using each project's website when available. [Hey Computer](https://ethansk.github.io/hey-computer/) opens Codex Voice. [Lights Action](https://ethansk.github.io/lights-action/) lets Hue lights respond to speech and music. **Apps I made** also includes [The Fleet](https://ethansk.github.io/the-fleet/) and Stats Widget. **Apps from others** includes [Bambu Studio](https://github.com/bambulab/BambuStudio) for the A1 mini. The app sections use the public [response-preferences desktop inventory](https://ethansk.github.io/response-preferences/desktop/apps.json) and add apps listed only on the setup site.
+The Software sidebar links only public projects, using each project's website when available. [Hey Mac](https://ethansk.github.io/hey-mac/) opens Codex Voice. [Lights Action](https://ethansk.github.io/lights-action/) lets Hue lights respond to speech and music. **Apps I made** also includes [The Fleet](https://ethansk.github.io/the-fleet/) and Stats Widget. **Apps from others** includes [Bambu Studio](https://github.com/bambulab/BambuStudio) for the A1 mini. The app sections use the public [response-preferences desktop inventory](https://ethansk.github.io/response-preferences/desktop/apps.json) and add apps listed only on the setup site.
 
 The OBS dialog also links [Restream Channel Switcher](https://github.com/EthanSK/restream-channel-switcher), which can switch configured groups of Restream destinations from a scene hook.
 
@@ -143,6 +143,6 @@ Covered first-party code uses [the no-sale terms](LICENSE); earlier grants and t
 
 All the wording on this website is AI generated, so sorry if it’s cringe.
 
-## Hey Computer support pages
+## Hey Mac support pages
 
-The [Hey Computer information page](https://ethansk.github.io/ethan-setup/hey-computer/), [privacy policy](https://ethansk.github.io/ethan-setup/hey-computer/privacy.html) and [terms](https://ethansk.github.io/ethan-setup/hey-computer/terms.html) describe the separate personal macOS utility and its optional Google Drive backup. These pages explain Google sign-in. The old policy links serve the same pages for existing Google consent screens.
+The [Hey Mac information page](https://ethansk.github.io/ethan-setup/hey-mac/), [privacy policy](https://ethansk.github.io/ethan-setup/hey-mac/privacy.html) and [terms](https://ethansk.github.io/ethan-setup/hey-mac/terms.html) describe the separate personal macOS utility and its optional Google Drive backup. These pages explain Google sign-in. The old policy links serve the same pages for existing Google consent screens.

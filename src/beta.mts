@@ -593,7 +593,7 @@ function showMicrophoneSetup(item: GearItem) {
   panel.replaceChildren(figure, explanation, guide);
 }
 
-/** The relay and Hey Computer link to the same hardware dialogs as the room labels. */
+/** The relay and Hey Mac link to the same hardware dialogs as the room labels. */
 function updateHardwareLink(topic?: string) {
   const fragment = topic === "modmic" ? "microphone" : topic && ["scarlett", "hue", "lights-action"].includes(topic) ? topic : "";
   if (!fragment && !["#microphone", "#scarlett", "#hue", "#lights-action"].includes(location.hash)) return;

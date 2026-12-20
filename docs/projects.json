@@ -12,9 +12,9 @@
     "description": "Dictate to agents with screenshots and selected text."
   },
   {
-    "name": "Hey Computer",
-    "repository": "EthanSK/hey-computer",
-    "url": "https://github.com/EthanSK/hey-computer",
+    "name": "Hey Mac",
+    "repository": "EthanSK/hey-mac",
+    "url": "https://github.com/EthanSK/hey-mac",
     "setupApp": "commands",
     "iconFile": "app-icon.png",
     "description": "Start and end Codex Voice, switch apps and control playback by voice."
