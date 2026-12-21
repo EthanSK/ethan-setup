@@ -232,12 +232,12 @@
     "url": "https://antlionaudio.com/products/modmic-wireless",
     "specs": [
       "Omnidirectional mode",
-      "Taped to the end of an EPOS IMPACT 500 boom",
+      "Magnetic base taped to the end of an EPOS IMPACT 500 boom",
       "Headset worn around the neck",
       "Separate USB receiver for microphone input"
     ],
-    "evidence": "Ethan's setup instructions and newest iPhone reference photo, inspected at full resolution on 6 December 2026. Antlion's official Wireless product page and mode-symbol guide confirm the two pickup modes; the full-circle symbol selects omnidirectional Studio Mode. EPOS identifies the supporting headset as IMPACT 500. The tape arrangement is Ethan's own adaptation, not a manufacturer mounting instruction. The helper source, December 2026 switching tests and a 14 December receiver cycle establish the automation behaviour. Antlion documents the transmitter timeout. The USB layout is specific to the tested connection.",
-    "description": "The ModMic sits beside my mouth while the EPOS rests around my neck. My Mac switches microphones automatically. With the right USB connection, it also turns off the receiver when I’m away.",
+    "evidence": "Ethan's setup instructions and newest iPhone reference photo, inspected at full resolution on 6 December 2026. Antlion's official Wireless product page and mode-symbol guide confirm the two pickup modes; the full-circle symbol selects omnidirectional Studio Mode. EPOS identifies the supporting headset as IMPACT 500. Ethan described the mount on 21 December 2026. Only the magnetic base is taped to the boom, and the ModMic attaches to it by magnet. The tape arrangement is Ethan's own adaptation, not a manufacturer mounting instruction. The helper source, December 2026 switching tests and a 14 December receiver cycle establish the automation behaviour. Antlion documents the transmitter timeout. The USB layout is specific to the tested connection.",
+    "description": "The ModMic sits beside my mouth while the EPOS rests around my neck. It attaches by magnet to a base taped on the headset boom, so I can rotate it freely. My Mac switches microphones automatically. With the right USB connection, it also turns off the receiver when I’m away.",
     "images": [
       {
         "src": "assets/products/modmic-setup.webp",
@@ -246,12 +246,12 @@
       }
     ],
     "microphoneSetup": {
-      "imageAlt": "Illustration of Ethan with an EPOS headset around his neck, its boom angled up with a ModMic taped to the end, and a thinner ModMic arm reaching beside his mouth",
-      "imageCaption": "Edited setup illustration, based on my photo. The ModMic is taped to the end of the EPOS boom.",
+      "imageAlt": "Illustration of Ethan with an EPOS headset around his neck, its boom angled up with a ModMic mounted at the end, and a thinner ModMic arm reaching beside his mouth",
+      "imageCaption": "Edited setup illustration, based on my photo. Only the magnetic base is taped to the end of the EPOS boom. The ModMic attaches to it by magnet.",
       "sections": [
         {
           "title": "A microphone on the end of a headset boom",
-          "text": "I tape the ModMic body to the end of the EPOS IMPACT 500 boom and wear the headset like a necklace. The thinner ModMic arm reaches up beside my mouth. Another sturdy boom might work if it reaches far enough."
+          "text": "I tape only the ModMic’s magnetic base to the end of the EPOS IMPACT 500 boom and wear the headset like a necklace. The ModMic attaches to the base by magnet, so I can rotate it freely or lift it off and reposition it. Its thinner arm reaches up beside my mouth. Any suitable headset boom can work if it’s sturdy and reaches far enough."
         },
         {
           "title": "Speech and playback use separate connections",
@@ -259,7 +259,7 @@
         }
       ],
       "steps": [
-        "Angle the EPOS boom up. Tape the ModMic body to the end, keeping the mic opening, button, mode switch and charging port clear. Check the joint as you move.",
+        "Angle the headset boom up. Tape only the ModMic’s magnetic base to the end. Attach the ModMic to the base by its magnet and rotate it until the tip sits beside your mouth. Keep tape off the mic opening, button, mode switch and charging port. Check that the mic stays put as you move.",
         "Set the switch to the full circle for omnidirectional pickup (Studio Mode). It picks up more of the room, so check the distance from your mouth.",
         "Plug the Antlion receiver into the Mac or hub. Tap the mic button to turn it on. Check for a steady blue light. The micro-USB cable lets you charge while talking.",
         "On my M4 Max MacBook Pro, in System Settings → Sound → Input, select Antlion Wireless Microphone. Pick the EPOS or speakers under Output. Make a short recording and listen for room noise and rubbing."
@@ -375,7 +375,7 @@
       "quantity": 1,
       "retailer": null,
       "url": null,
-      "note": "Antlion ModMic Wireless with its matching USB receiver. The supporting EPOS IMPACT 500 headset and tape are separate; another suitable boom headset may work. No claim that every headset is compatible."
+      "note": "Antlion ModMic Wireless with its matching USB receiver. You also need tape for the magnetic base and a headset with a suitable boom. I use the EPOS IMPACT 500. Check that your boom is sturdy and reaches far enough."
     }
   },
   {

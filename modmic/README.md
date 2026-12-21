@@ -6,7 +6,7 @@
 
 ## A microphone on the end of a headset boom
 
-I tape the ModMic body to the end of the EPOS IMPACT 500 boom and wear the headset like a necklace. The thinner ModMic arm reaches up beside my mouth. Another sturdy boom might work if it reaches far enough.
+I tape only the ModMic’s magnetic base to the end of the EPOS IMPACT 500 boom and wear the headset like a necklace. The ModMic attaches to the base by magnet, so I can rotate it freely or lift it off and reposition it. Its thinner arm reaches up beside my mouth. Any suitable headset boom can work if it’s sturdy and reaches far enough.
 
 ## Speech and playback use separate connections
 
@@ -14,7 +14,7 @@ The ModMic uses a Bluetooth link to its own Antlion USB receiver. Keep the recei
 
 ## Set it up
 
-1. Angle the EPOS boom up. Tape the ModMic body to the end, keeping the mic opening, button, mode switch and charging port clear. Check the joint as you move.
+1. Angle the headset boom up. Tape only the ModMic’s magnetic base to the end. Attach the ModMic to the base by its magnet and rotate it until the tip sits beside your mouth. Keep tape off the mic opening, button, mode switch and charging port. Check that the mic stays put as you move.
 2. Set the switch to the full circle for omnidirectional pickup (Studio Mode). It picks up more of the room, so check the distance from your mouth.
 3. Plug the Antlion receiver into the Mac or hub. Tap the mic button to turn it on. Check for a steady blue light. The micro-USB cable lets you charge while talking.
 4. On my M4 Max MacBook Pro, in System Settings → Sound → Input, select Antlion Wireless Microphone. Pick the EPOS or speakers under Output. Make a short recording and listen for room noise and rubbing.
