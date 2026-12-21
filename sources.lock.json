@@ -1,7 +1,7 @@
 {
   "agenticMouse": {
     "repository": "https://github.com/EthanSK/agentic-mouse",
-    "revision": "09bc4f95bed1005453371b045a31a424357718f1",
+    "revision": "c4a627ef3fc0e5bcfc1fbc37320eaf694e06233e",
     "publishedMap": "https://ethansk.github.io/agentic-mouse/simulator-data.json"
   },
   "desktop": {
@@ -57,9 +57,9 @@
     "models/razer.glb": "c8f1d5ad3edfc3a2beec848944588f024571d963ef335de9f3ab49e44fe0d988",
     "mouse-model.mjs": "d2f89ac4b6b788fe46c51937b708594c4fd5312793e6003bf3f42b28a70f26a1",
     "mouse-motion.mjs": "6b7925159f66627523575708856ef39c7c8e4b10064ade9695a9408a036bb68c",
-    "native-hud.mjs": "aed43c1c68c6718469466e229cd1a443d82ea18a811f2b6e3c58ee3afea41b77",
-    "showcase.css": "27af366703a8dd29443ca5d34ab7e4e0f217ed04afd5642abd38efbc26c14558",
-    "simulator-data.json": "f66da11d21605c55a27462a3b269df89dd1ed8c17c25121a101c4bb9d565e08b",
+    "native-hud.mjs": "0f568dc72ed1acf779ce7ee5833f0676e004486b388ef4a3cc36942ca9f5ff52",
+    "showcase.css": "c92357898b2f40bc69372339959e342d9c87f7956aa5b1aa465f6be0d514bd57",
+    "simulator-data.json": "2ae02431307d2d228b21c1c636205c0366787fc0203fc62b000bd94dd3426457",
     "simulator.mjs": "49d8f0eb9a5363c04c9edfb2f5cfaadee234bbd8177fe7af45beed2dc398641c"
   }
 }
