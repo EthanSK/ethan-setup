@@ -389,6 +389,8 @@
 
 
 .brand-links { display: flex; align-items: baseline; gap: 15px; }
+/* “Agentic Ethan’s setup” is wide enough to wrap onto the Software label between phone and desktop widths. Keep it on one line; the header links become icons below 820px to make room. */
+.brand-links .setup-brand { white-space: nowrap; }
 .room-header .portfolio-link { color: #aba9a5; font-size: 12px; font-weight: 400; }
 .room-header .portfolio-link:hover { color: #fff; }
 #portfolio-frame { height: 650px; border-radius: 14px; }
@@ -435,6 +437,10 @@
  .shopping-item { grid-template-columns: 60px minmax(0,1fr); gap: 14px; }
  .shopping-item > img { width: 60px; height: 60px; }
  .shopping-item > a { grid-column: 2; justify-self: start; white-space: normal; }
+}
+@media (max-width: 820px) {
+ .room-header .room-classic { min-width: 44px; justify-content: center; gap: 0; padding: 10px 8px; font-size: 0; }
+ .room-header .room-classic svg { width: 20px; height: 20px; }
 }
 @media (max-width: 580px) {
  .room-header { gap: 8px; padding: 14px 12px; }

@@ -1,4 +1,4 @@
-# Ethan’s setup
+# Agentic Ethan’s setup
 
 This repository owns Ethan’s interactive personal setup website; the original Agentic Mouse website remains in EthanSK/agentic-mouse.
 
@@ -9,7 +9,7 @@ This repository owns Ethan’s interactive personal setup website; the original 
 - The interactive Codex desktop is maintained at EthanSK/response-preferences. Inspect its public website and source before changing desktop integration; reuse its public demo and canonical app metadata instead of maintaining competing copies. Never publish raw screenshots containing private conversations.
 - Keep the room photograph proportional and preserve Ethan’s face, shorts and deliberately requested sausage legs. Do not add chair-mounted mouse pads or floating desks. Screen-capture requests apply to the monitors in the main room image, not just their click-open demos: inspect both photographed screens at close zoom before publication, and keep private messages out of the screen inserts.
 - For future setup additions, cut and paste only the new object into the existing image through scripts/build-room-image.py, as a separate transparent or tightly clipped layer. AI edits make small artifact changes to unrelated parts even when asked to preserve them; never regenerate the full room for an added object. Compare lossless before/after renders and require zero changed pixels outside the new object’s declared patch. Preserve all existing layers. User-requested — 2026-10-30.
-- Use “Ethan’s setup”, “Scroll to zoom” and “Pinch to zoom”. The header’s “GitHub” button links to https://github.com/EthanSK, replacing “Boring website”; do not point it at the setup repository or Agentic Mouse website. Keep headings natural and concise, including “Review code without moving your hand” and “Great for Agentic Engineers”.
+- Use “Agentic Ethan’s setup” as the site title, with no hyphen; the URL stays `ethan-setup`. Use “Scroll to zoom” and “Pinch to zoom”. The header’s “GitHub” button links to https://github.com/EthanSK, replacing “Boring website”; do not point it at the setup repository or Agentic Mouse website. Keep headings natural and concise, including “Review code without moving your hand” and “Great for Agentic Engineers”.
 - Keep the AI wording disclaimer once, at the bottom of Everything I use; never repeat it inside product, mouse or software dialogs. Before publication, verify the main page contains one copy in that footer.
 - Website changes include Pages publication, a successful deployment check and verification of the exact live cache-versioned assets. After publication, leave the browser selected by the shared browser skill on the verified public URL; a cached localhost room can outlive its preview server and leave lazy-loaded models unavailable. Check an uncached model request before handing off any local preview. Keep native apps, live OBS recording, unrelated worktrees and user browser windows untouched.
 

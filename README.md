@@ -1,4 +1,4 @@
-# [Ethan’s setup ↗](https://ethansk.github.io/ethan-setup/)
+# [Agentic Ethan’s setup ↗](https://ethansk.github.io/ethan-setup/)
 
 [GitHub](https://github.com/EthanSK) · [Agentic Mouse](https://ethansk.github.io/agentic-mouse/) · [LinkedIn](https://www.linkedin.com/in/ethansk/)
 
