@@ -1,7 +1,7 @@
 {
   "agenticMouse": {
     "repository": "https://github.com/EthanSK/agentic-mouse",
-    "revision": "82f0c326a46d9afba29555308c6ea95279a08c0a",
+    "revision": "e83b748113efc7b46165ec66140ec244d6b4eac8",
     "publishedMap": "https://ethansk.github.io/agentic-mouse/simulator-data.json"
   },
   "desktop": {
@@ -52,14 +52,14 @@
     "lib/three.module.min.js": "86bcee248b64f44bcfc23c331ae74619061957d59cab040171dcb6fb5900beb6",
     "lib/utils/BufferGeometryUtils.js": "5c552223a9309883743b80538d6e9cdb45e3227f30d3ec56fb2c39b46e78d595",
     "lib/utils/SkeletonUtils.js": "b1632a703206c3d830de9fcbe515696770d04b71a15ee6b50afa6d2c3298c86f",
-    "models/corsair.glb": "efe9f0117c29d6680251650b219ad9f0264c5b510ccd613ef1f160d59b31ebf1",
+    "models/corsair.glb": "e1c5d922fe2865f71d3f5dad0d528679208b184cd4c83175047dec9209c45b5b",
     "models/marks.json": "44aa026de73280e7f1b334d84e99eb911fe82d381643a798cb4e1311a0e94b9b",
-    "models/razer.glb": "c8f1d5ad3edfc3a2beec848944588f024571d963ef335de9f3ab49e44fe0d988",
+    "models/razer.glb": "01702ebe1c0bc2cda1345374c6e6bb87c577ec04754aff35d515ec07c3fd63f9",
     "mouse-model.mjs": "d2f89ac4b6b788fe46c51937b708594c4fd5312793e6003bf3f42b28a70f26a1",
     "mouse-motion.mjs": "6b7925159f66627523575708856ef39c7c8e4b10064ade9695a9408a036bb68c",
     "native-hud.mjs": "0f568dc72ed1acf779ce7ee5833f0676e004486b388ef4a3cc36942ca9f5ff52",
     "showcase.css": "c92357898b2f40bc69372339959e342d9c87f7956aa5b1aa465f6be0d514bd57",
-    "simulator-data.json": "d3e35a1d464d5afbd4f47ecc7b195afb3734324eb0771e4ab62ffcd37bb4e72c",
+    "simulator-data.json": "2c102e56398ca879b372e442e8a0a68c166f7bf067f6dc26e90116c2e13b1ce4",
     "simulator.mjs": "49d8f0eb9a5363c04c9edfb2f5cfaadee234bbd8177fe7af45beed2dc398641c"
   }
 }
