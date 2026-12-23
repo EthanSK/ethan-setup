@@ -32,7 +32,7 @@
 </head>
 <body class="room-beta">
   <header class="room-header">
-    <div class="brand-links"><a class="setup-brand" href="./">Agentic Ethan’s setup</a><a class="portfolio-link" href="https://portosaurus.github.io/ethansk/" target="_blank" rel="noopener noreferrer">Portfolio</a></div>
+    <div class="brand-links"><a class="setup-brand" href="./">Agentic Ethan’s setup</a><span class="brand-nav"><a id="show-tips" href="#tips">Tips</a><a class="portfolio-link" href="https://portosaurus.github.io/ethansk/" target="_blank" rel="noopener noreferrer">Portfolio</a></span></div>
     <div class="room-header-actions"><button type="button" class="setup-buy" id="show-shopping" disabled>Buy my setup</button>
     <a class="room-classic room-linkedin" href="https://www.linkedin.com/in/ethansk/" aria-label="Ethan SK on LinkedIn" target="_blank" rel="noopener noreferrer"><span class="linkedin-mark" aria-hidden="true">in</span>LinkedIn ↗</a>
     <a class="room-classic" href="https://x.com/Ethansktg" aria-label="Ethan SK on X" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.59-6.64 7.59H.47l8.6-9.84L0 1.15h7.59l5.25 6.94 6.06-6.94Zm-1.29 19.49h2.04L6.49 3.24H4.3l13.31 17.4Z"/></svg>X ↗</a>
@@ -179,6 +179,35 @@
     <button type="button" class="directory-close dialog-close" aria-label="Back to the room"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
     <div class="detail-body">
     <h1 id="directory-title">Everything I use</h1>
+    <section id="tips" class="recovery" aria-labelledby="tips-title">
+      <h2 id="tips-title" tabindex="-1">Tips</h2>
+      <div class="recording-tip">
+        <h3>Record yourself working so you don’t have to repeat yourself</h3>
+        <p>If Agent Flow misses the end of a thought, I ask my agent to get it from the mic track in OBS++. I don’t even have to stop the recording.</p>
+        <p>A finished design shows what you picked. A private recording can show the three versions you rejected and why. One day you might choose to train an AI on those decisions so it learns your taste.</p>
+        <nav aria-label="Recording tip"><a href="#recording">My recording setup →</a><a data-recovery target="_blank" rel="noopener noreferrer">Recover Missed Speech ↗</a></nav>
+      </div>
+    </section>
+    <section id="recording" class="recovery" aria-labelledby="recording-title" hidden>
+      <h2 id="recording-title" tabindex="-1">Recording with OBS++ and Agent Flow</h2>
+      <blockquote>“Agent Flow cut me off after ‘move the button’. Can you check the last 20 seconds of my OBS recording and show me what I said next?”</blockquote>
+      <div class="recording-steps">
+        <div><h3>Record the mic separately</h3>
+          <p>I record my screen and audio together in an MKV file with <a href="https://github.com/EthanSK/obs-plus-plus" target="_blank" rel="noopener noreferrer">OBS++</a>. In Advanced Audio Properties, give the mic its own track. Leave desktop sound, music and other mics off that track. You can keep a separate mix for playback.</p>
+          <p>Enable that mic track in Settings → Output → Recording. Play it back on its own in a short test. Check again if you switch profiles or microphones.</p>
+        </div>
+        <div><h3>Dictate as usual</h3>
+          <p>I use the top mouse button to dictate with <a href="https://github.com/EthanSK/AgentFlow" target="_blank" rel="noopener noreferrer">Agent Flow</a>. It puts my words, selected text and screenshot references together for the agent.</p>
+          <p>OBS++ records independently. If I pause dictation and carry on talking, the mic can still pick up the part Agent Flow missed.</p>
+        </div>
+        <div><h3>Ask for the missing words</h3>
+          <p><a data-recovery target="_blank" rel="noopener noreferrer">Recover Missed Speech</a> uses the time and a phrase Agent Flow caught to find the right mic track. Track numbers can change. The agent transcribes just that stretch and shows me the words before I use them.</p>
+          <p>OBS can keep running. The agent can only read audio already written to the MKV. If the last few seconds are missing, try again once the file grows. A muted mic or paused OBS recording leaves a gap.</p>
+        </div>
+      </div>
+      <p class="recording-privacy">Keep recordings private. Get consent from anyone recorded and leave sensitive work out. Nothing trains on the footage automatically. Use local transcription or approve the audio upload and any provider charges first.</p>
+      <nav aria-label="Recording resources"><a data-recovery target="_blank" rel="noopener noreferrer">Get the skill ↗</a><a href="https://github.com/EthanSK/obs-plus-plus/blob/master/SETUP.md" target="_blank" rel="noopener noreferrer">OBS++ setup guide ↗</a><a href="#microphone">My microphone</a><a href="https://github.com/EthanSK/agentic-system" target="_blank" rel="noopener noreferrer">Agentic System ↗</a><a href="#tips">Back to tips</a></nav>
+    </section>
     <section class="directory-picks" aria-labelledby="directory-picks-title">
       <h2 id="directory-picks-title">Special Picks</h2>
       <div class="directory-card-grid"></div>

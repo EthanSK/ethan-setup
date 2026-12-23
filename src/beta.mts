@@ -451,6 +451,12 @@ function openTopic(topic: string | undefined, trigger?: HTMLElement) {
   for (const name of ["mouse", "code", "voice", "hardware", "screen", "sausages", "wand", "microphone", "hue", "lights-action"]) requiredElement(`#${name}-detail`).hidden = name !== panel;
   const toolLinks = requiredElement("#detail-tools");
   toolLinks.replaceChildren();
+  if (topic === "obs" || topic === "voice") {
+    const guide = document.createElement("a");
+    guide.href = "#recording";
+    guide.textContent = "Recording and missed speech";
+    toolLinks.append(guide);
+  }
   if (topic === "macbook") {
     const software = document.createElement("button");
     software.type = "button";
@@ -610,7 +616,26 @@ function openLinkedHardware() {
   else if (location.hash === "#hue" || location.hash === "#lights-action") openTopic(location.hash.slice(1));
   else if (detail.open && ["modmic", "scarlett", "hue", "lights-action"].includes(detail.dataset.topic ?? "")) detail.close();
 }
-window.addEventListener("hashchange", openLinkedHardware);
+/** Tips and the recording guide use the same scroller as Everything I use. — GPT-6.3 Astra */
+function openSetupLink() {
+  const guide = requiredElement("#recording");
+  const recordingLink = location.hash === "#recording";
+  if (recordingLink || location.hash === "#tips") {
+    const trigger = detail.open ? returnFocus : requiredElement("#show-tips");
+    if (detail.open) detail.close();
+    if (shopping.open) shopping.close();
+    guide.hidden = !recordingLink;
+    if (!directory.open) openDirectory(trigger ?? requiredElement("#show-tips"));
+    const heading = requiredElement(recordingLink ? "#recording-title" : "#tips-title");
+    heading.focus({ preventScroll: true });
+    if (recordingLink) heading.scrollIntoView({ block: "start" });
+    else directoryBody.scrollTop = 0;
+    return;
+  }
+  if (directory.open) directory.close();
+  openLinkedHardware();
+}
+window.addEventListener("hashchange", openSetupLink);
 
 /** Cancel a held demo control when leaving its topic without clearing the review's staged files. */
 function stopDetailInteraction() {
@@ -880,7 +905,16 @@ for (const button of document.querySelectorAll<HTMLElement>("#show-directory, [d
   button.addEventListener("click", () => openDirectory(button, button.dataset.directory === "software"));
 }
 requiredElement(".directory-close", directory).addEventListener("click", () => directory.close());
-directory.addEventListener("close", () => directoryTrigger?.focus({preventScroll:true}));
+directory.addEventListener("close", () => {
+  if (directory.open) return;
+  requiredElement("#recording").hidden = true;
+  if (location.hash === "#tips" || location.hash === "#recording") {
+    const url = new URL(location.href);
+    url.hash = "";
+    history.replaceState(history.state, "", url);
+  }
+  if (!detail.open) directoryTrigger?.focus({preventScroll:true});
+});
 dismissOutside(directory);
 for (const item of gear) {
   const button = document.createElement("button"); button.type = "button";
@@ -1018,7 +1052,9 @@ for (const app of rankedApps) {
 }
 type DirectorySkill = [name: string, repo: string | null, description: string, icon?: string];
 const responsePreferencesSkill: DirectorySkill = ["Response Preferences", "response-preferences", "How I want agents to write replies", relatedTools.replies.icon];
+const recoverySkill: DirectorySkill = ["Recover Missed Speech", "recover-missed-speech", "Recover missed dictation from a microphone recording"];
 const skills: DirectorySkill[] = [
+ recoverySkill,
  responsePreferencesSkill,
  ["Development workflow", null, "Plan, build and check work"],
  ["Repository learnings", null, "Keep what agents learn about a repo"],
@@ -1043,10 +1079,17 @@ function createDirectoryCard(name: string, description: string, url: string | nu
   return card;
 }
 
+function skillUrl(repo: string) {
+  return projectLink(`https://github.com/EthanSK/${repo}`, projectWebsites);
+}
 function createSkillCard([name, repo, description, icon]: DirectorySkill) {
-  return createDirectoryCard(name, description, repo && `https://github.com/EthanSK/${repo}`, icon);
+  return createDirectoryCard(name, description, repo && skillUrl(repo), icon);
 }
 requiredElement(".directory-skills").append(...skills.map(createSkillCard));
+const recoveryRepo = recoverySkill[1];
+if (recoveryRepo) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-recovery]")) link.href = skillUrl(recoveryRepo);
+}
 
 const softwarePicks = [...document.querySelectorAll<HTMLAnchorElement>(".project-rail [data-pick-summary]")]
   .map(link => createDirectoryCard(link.getAttribute("aria-label") ?? "", link.dataset.pickSummary ?? "", link.href, link.querySelector("img")?.src));
@@ -1079,4 +1122,4 @@ for (const project of projects) {
   requiredElement(".directory-projects").append(card);
 }
 
-openLinkedHardware(); // Open only after all room controls and demo state have finished initializing.
+openSetupLink(); // Open only after all room controls and demo state have finished initializing.

@@ -25,6 +25,7 @@ function renderDirectoryCards() {
     '#apps-i-made': grid(), '#apps-from-others': grid(),
     '.directory-skills': grid(), '.directory-picks .directory-card-grid': grid(),
   };
+  grids.recovery = [{}, {}, {}];
   const document = {
     createElement: () => ({
       children: [], classList: new Set(), listeners: new Map(),
@@ -32,7 +33,7 @@ function renderDirectoryCards() {
       setAttribute() {},
       addEventListener(type, listener) { this.listeners.set(type, listener); },
     }),
-    querySelectorAll: () => [{
+    querySelectorAll: selector => selector === "[data-recovery]" ? grids.recovery : [{
       dataset: { pickSummary: 'Plan meals.' }, href: 'https://ethansk.github.io/agentic-air-frying/',
       getAttribute: () => 'Agentic Air Frying', querySelector: () => null,
     }],
@@ -107,4 +108,13 @@ test('Response Preferences reveals its artwork in both the Skills and Special Pi
     image.listeners.get('load')();
     assert.ok(artwork.classList.has('has-image'));
   }
+});
+
+test('the tip and recording guide link to the same public skill as the directory', () => {
+  const grids = renderDirectoryCards();
+  const skill = grids['.directory-skills'].links.find(card => name(card) === 'Recover Missed Speech');
+  assert.equal(skill.href, 'https://github.com/EthanSK/recover-missed-speech');
+  assert.equal(html.match(/<a data-recovery/g).length, grids.recovery.length);
+  for (const link of grids.recovery) assert.equal(link.href, skill.href);
+  assert.match(html, /href="https:\/\/ethansk.github.io\/agentic-system\/"/);
 });

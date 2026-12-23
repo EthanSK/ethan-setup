@@ -9,7 +9,7 @@ test('Everything I use lists Apps I made directly above On my desk', () => {
   const directory = read('index.html').split('id="setup-directory"')[1].split('</dialog>')[0];
   const headings = [...directory.matchAll(/<h2([^>]*)>([^<]+)<\/h2>/g)].map(([, attributes, title]) => ({ attributes, title }));
   const titles = headings.map(heading => heading.title);
-  assert.deepEqual(titles.slice(0, 4), ['Special Picks', 'Apps I made', 'On my desk', 'Apps from others']);
+  assert.deepEqual(titles.slice(0, 6), ['Tips', 'Recording with OBS++ and Agent Flow', 'Special Picks', 'Apps I made', 'On my desk', 'Apps from others']);
 
   // Each heading keeps its own grid, so the cards follow the same order for tabbing and on a narrow screen.
   assert.match(directory, /Apps I made<\/h2><div [^>]*id="apps-i-made"/);

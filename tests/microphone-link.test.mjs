@@ -70,3 +70,35 @@ test('a saved room bookmark opens the renamed demo and replaces just the old fra
   assert.deepEqual(opened, ['lights-action']);
   assert.equal(location.href, 'https://ethansk.github.io/ethan-setup/?from=room#lights-action');
 });
+
+test('recording and tips links focus the requested section and still allow microphone navigation', () => {
+  const { context, location, opened, detail } = fixture('https://ethansk.github.io/ethan-setup/?via=site#recording');
+  const guide = { hidden: true };
+  const directory = { open: false, close() { this.open = false; } };
+  const directoryBody = { scrollTop: 500 };
+  let focus, scrolled;
+  detail.open = true;
+  Object.assign(context, {
+    directory, directoryBody, shopping: { open: false }, returnFocus: {},
+    requiredElement(id) {
+      if (id === '#recording') return guide;
+      return { focus() { focus = id; }, scrollIntoView() { scrolled = id; } };
+    },
+    openDirectory() { directory.open = true; },
+  });
+  runInNewContext('openSetupLink()', context);
+  assert.equal(detail.open, false);
+  assert.equal(directory.open, true);
+  assert.equal(guide.hidden, false);
+  assert.equal(focus, '#recording-title');
+  assert.equal(scrolled, focus);
+  context.history.replaceState(context.history.state, '', new URL('#tips', location.href));
+  runInNewContext('openSetupLink()', context);
+  assert.equal(guide.hidden, true);
+  assert.equal(focus, '#tips-title');
+  assert.equal(directoryBody.scrollTop, 0);
+  runInNewContext('updateHardwareLink("modmic"); openSetupLink()', context);
+  assert.equal(directory.open, false);
+  assert.deepEqual(opened, ['modmic']);
+  assert.equal(location.href, 'https://ethansk.github.io/ethan-setup/?via=site#microphone');
+});
