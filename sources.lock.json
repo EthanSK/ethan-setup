@@ -1,7 +1,7 @@
 {
   "agenticMouse": {
     "repository": "https://github.com/EthanSK/agentic-mouse",
-    "revision": "e83b748113efc7b46165ec66140ec244d6b4eac8",
+    "revision": "517e7244466898b814d9e53eff10adf0b8f57699",
     "publishedMap": "https://ethansk.github.io/agentic-mouse/simulator-data.json"
   },
   "desktop": {
@@ -9,7 +9,7 @@
     "apps": "https://ethansk.github.io/response-preferences/desktop/apps.json"
   },
   "sha256": {
-    "agentic-mouse-mark.svg": "f6cd4cbbabe46502a6a08e8d6d51e768ad92b980c92a4f713f7c77b5b9d3f8fa",
+    "agentic-mouse-mark.svg": "5031bb17cc5bd0ede4db3ac245d9c95855c8771f05ba674b8b6562e0c7346375",
     "apps.json": "126625dc827ce71ea7735c65ed196a0fdee2212bd129fb0b957a267bac23c581",
     "assets/apps/chrome.png": "76d25cd7dd3e82082ebef88f911409f6148722af2f2c9df8816910b0706e35a9",
     "assets/apps/claude.png": "efc6c8fe0b934cffae7d0faa6fbc5ddab11f14a11abc6f235ca3e11d42b6228f",
@@ -59,7 +59,7 @@
     "mouse-motion.mjs": "6b7925159f66627523575708856ef39c7c8e4b10064ade9695a9408a036bb68c",
     "native-hud.mjs": "0f568dc72ed1acf779ce7ee5833f0676e004486b388ef4a3cc36942ca9f5ff52",
     "showcase.css": "c92357898b2f40bc69372339959e342d9c87f7956aa5b1aa465f6be0d514bd57",
-    "simulator-data.json": "2c102e56398ca879b372e442e8a0a68c166f7bf067f6dc26e90116c2e13b1ce4",
+    "simulator-data.json": "7777477fc53e8623315aba813338e5318760f98d26da7f748824bf96369dce93",
     "simulator.mjs": "49d8f0eb9a5363c04c9edfb2f5cfaadee234bbd8177fe7af45beed2dc398641c"
   }
 }
