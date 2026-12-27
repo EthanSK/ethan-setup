@@ -19,6 +19,11 @@ TEXT_ASSETS = {'.html', '.css', '.js', '.mjs', '.json', '.webmanifest'}
 ASSET_TYPES = TEXT_ASSETS | {'.svg', '.webp', '.png', '.jpg', '.jpeg', '.glb', '.wasm', '.txt', '.xml', '.otf'}
 MODULE_IMPORT = re.compile(r'((?:\bfrom\s+|\bimport\s*\(\s*)["\'])(\./[^"\'?]+\.mjs)(["\'])')
 
+# Keep the public name consistent across the social links and the portfolio
+# while retaining the account handles in their URLs. — GPT-6.3 Astra
+PUBLIC_NAME = 'Ethan S-K'
+
+
 def setup_links(content, projects, websites):
     """The Software sidebar, Apps, Projects and room demo use one project identity."""
     for project in projects:
@@ -78,6 +83,7 @@ def assemble_site(compiled: Path) -> None:
             raise ValueError(f'Compiled module conflicts with a static asset: {relative}')
         files[relative] = module
     digest = hashlib.sha256()
+    digest.update(PUBLIC_NAME.encode())
     for relative, path in sorted(files.items()):
         digest.update(relative.as_posix().encode())
         digest.update(path.read_bytes())
@@ -98,13 +104,18 @@ def assemble_site(compiled: Path) -> None:
                 content = MODULE_IMPORT.sub(r'\1\2?v=__SITE_VERSION__\3', content) # Use the page's version for imports that TypeScript resolves without a query string.
             content = content.replace('__SITE_VERSION__', version)
             if relative.as_posix() == 'index.html':
+                content = content.replace('__PUBLIC_NAME__', escape(PUBLIC_NAME))
                 content = setup_links(content, projects, websites)
+            elif relative.as_posix() == 'beta.mjs':
+                content = content.replace('"__PUBLIC_NAME__"', json.dumps(PUBLIC_NAME))
             elif relative.as_posix() == 'gear.json':
                 content = json.dumps(gear_data(), ensure_ascii=False, indent=2) + '\n'
             elif relative.parent.name == 'hey-mac' and path.suffix == '.html':
                 content = content.replace('__COMMANDS_NAME__', escape(command_app['name']))
             if path.suffix == '.html':
                 content = re.sub(r'href="(https://github\.com/[^"\s]+)"', project_link, content) # Static sidebar and OBS links use the same verified destinations as dynamically created cards.
+            if '__PUBLIC_NAME__' in content:
+                raise ValueError(f'Unresolved public name in {relative}')
             target.write_text(content, encoding='utf-8')
         else:
             shutil.copyfile(path,target)

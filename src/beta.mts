@@ -887,7 +887,7 @@ const portfolioContainer = requiredElement("#portfolio-frame");
 const portfolioView = createFrameView(portfolioContainer);
 const portfolioObserver = new IntersectionObserver(entries => {
   if (!entries.some(entry => entry.isIntersecting)) return;
-  portfolioView.load("https://portosaurus.github.io/ethansk/", "Portfolio", "Ethan SK portfolio");
+  portfolioView.load("https://portosaurus.github.io/ethansk/", "Portfolio", "__PUBLIC_NAME__" + " portfolio");
   portfolioObserver.disconnect();
 }, { root: directoryBody, rootMargin: "300px" }); // Begin the loading timer only when the portfolio is near view, not while a lazy iframe is waiting offscreen.
 portfolioObserver.observe(portfolioContainer);
