@@ -176,3 +176,12 @@ The December 2026 Hue inventory and Lights Action desk assignments identify a pa
 The isolated transparent bulb pair in `docs/assets/products/hue-pair.webp` is also the ceiling layer in `scripts/build-room-image.py`. Rebuild the room and sharing image together. The maximum insert area is x 332–632, y 0–182 on the 1586 × 992 canvas. Compare lossless renders and reject changes outside it.
 
 The public Lights Action site owns the playable demo. Its canonical destination is in `docs/project-websites.json`. The room embeds the same site with `?embed=1`. The Software sidebar, Apps directory, Projects cards and demo read the app name, icon filename and repository from `docs/projects.json`. Both Lights Action and Hey Mac have public Mac releases.
+
+
+## Magic Wand movement concept preview
+
+The separate `docs/wand/` page explores Ethan’s requested idea of standing on his yoga mat while prompting and using the Wand. Its original illustration uses the existing public room artwork as a likeness and setting reference. It is a new concept scene, not a replacement room layer or a photograph of a finished feature. The glowing ribbon is illustrative; its lightweight SVG highlight respects reduced-motion preferences.
+
+The mat identification comes from the purchase confirmation checked for this request. Only its public product description appears on the page; private order records remain outside this repository. No retailer link is offered without a verified matching variant. `docs/wand/index.html` owns the preview copy and mat description. The existing room Wand panel and Tips section link to that page while retaining the project destination.
+
+For local work, `python3 scripts/dev.py` builds and serves the site at port 8853, watches the source inputs and reloads the same page after a successful rebuild. Its injected reload script stays outside the published output.
