@@ -12,7 +12,7 @@ revision = ''
 stop = threading.Event()
 RELOAD = b'''<script>
 // Development only. Keep the loaded revision, including across hidden-tab edits.
-let loaded;
+const loaded = '__DEV_LOADED_REVISION__';
 async function checkBuild() {
   try {
     const current = await (await fetch('/__dev_revision', {cache:'no-store'})).text();
@@ -20,7 +20,6 @@ async function checkBuild() {
       sessionStorage.setItem('dev-scroll', String(scrollY));
       location.reload();
     }
-    loaded ??= current;
   } catch {}
 }
 const saved = sessionStorage.getItem('dev-scroll');
@@ -43,7 +42,7 @@ def fingerprint():
 
 def watch():
     global revision
-    attempted = None
+    attempted = revision
     while not stop.is_set():
         current = fingerprint()
         if current != attempted:
@@ -66,7 +65,8 @@ class Preview(SimpleHTTPRequestHandler):
             file = Path(target) / 'index.html' if Path(target).is_dir() else Path(target)
             if file.suffix != '.html' or not file.is_file():
                 return super().do_GET()
-            content = file.read_bytes().replace(b'</body>', RELOAD + b'</body>')
+            script = RELOAD.replace(b'__DEV_LOADED_REVISION__', revision.encode())
+            content = file.read_bytes().replace(b'</body>', script + b'</body>')
         self.send_response(200)
         self.send_header('Content-Type', 'text/html' if self.path != '/__dev_revision' else 'text/plain')
         self.send_header('Cache-Control', 'no-store')
